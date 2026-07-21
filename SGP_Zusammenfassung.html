@@ -1,0 +1,2300 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SGP – Zusammenfassung zur Klausur</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#16203a;
+    --ink-soft:#41506e;
+    --paper:#f6f4ee;
+    --card:#fffdf8;
+    --line:#dcd7ca;
+    --line-soft:#e8e4d9;
+    --def:#0d6b63;        /* Definition teal */
+    --def-bg:#e6f2f0;
+    --flag:#a55a09;       /* Prüfungsflag ochre */
+    --flag-bg:#fbf1e0;
+    --warn:#9a2f3a;       /* Achtung / häufiger Fehler */
+    --warn-bg:#f7e8e9;
+    --accent:#2f4b8f;     /* structural navy accent */
+    --shadow:0 1px 2px rgba(20,25,40,.06),0 6px 22px rgba(20,25,40,.06);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Inter",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    font-size:16px;line-height:1.62;-webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+
+  /* ---------- Header ---------- */
+  header.top{
+    background:linear-gradient(180deg,#141d33 0%,#1c2947 100%);
+    color:#f4f1e8;border-bottom:3px solid var(--flag);
+  }
+  header.top .wrap{padding:34px 20px 30px}
+  .eyebrow{font-family:"JetBrains Mono",monospace;font-size:12.5px;letter-spacing:.22em;
+    text-transform:uppercase;color:#c9a76a}
+  header.top h1{font-family:"Fraunces",Georgia,serif;font-weight:600;
+    font-size:clamp(28px,4.4vw,46px);line-height:1.08;margin:.35em 0 .15em}
+  header.top p.sub{margin:.2em 0 0;color:#c3cbdd;max-width:70ch;font-size:15.5px}
+  .examline{margin-top:18px;display:flex;flex-wrap:wrap;gap:10px}
+  .chip{font-family:"JetBrains Mono",monospace;font-size:12.5px;letter-spacing:.03em;
+    background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);
+    color:#eae6da;padding:6px 11px;border-radius:6px}
+  .chip b{color:#f0d9a8;font-weight:700}
+
+  /* ---------- Layout ---------- */
+  .layout{display:grid;grid-template-columns:250px 1fr;gap:38px;align-items:start;
+    padding:34px 20px 80px;max-width:1180px;margin:0 auto}
+  nav.toc{position:sticky;top:18px;font-size:14px}
+  nav.toc .tochead{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.18em;
+    text-transform:uppercase;color:#8a8674;margin:0 0 10px 10px}
+  nav.toc ol{list-style:none;margin:0;padding:0;counter-reset:t}
+  nav.toc a{display:flex;gap:10px;align-items:baseline;text-decoration:none;color:var(--ink-soft);
+    padding:6px 10px;border-radius:7px;border-left:2px solid transparent}
+  nav.toc a:hover{background:#efece2;color:var(--ink)}
+  nav.toc a .n{font-family:"JetBrains Mono",monospace;font-size:11.5px;color:#b09a5f;min-width:20px}
+  main{min-width:0}
+
+  /* ---------- Sections ---------- */
+  section.topic{margin:0 0 14px;scroll-margin-top:16px}
+  .topic > h2{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:26px;
+    line-height:1.15;margin:34px 0 4px;color:var(--ink);display:flex;gap:12px;align-items:baseline}
+  .topic > h2 .num{font-family:"JetBrains Mono",monospace;font-size:15px;color:var(--flag);
+    font-weight:700}
+  .topic .lead{color:var(--ink-soft);margin:.1em 0 18px;font-size:15px;max-width:78ch}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:20px 22px;margin:0 0 16px;box-shadow:var(--shadow)}
+  h3{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:18.5px;margin:2px 0 10px;color:var(--ink)}
+  h4{font-size:14.5px;letter-spacing:.02em;margin:16px 0 6px;color:var(--accent);
+    text-transform:uppercase;font-weight:700;font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.12em}
+  p{margin:.4em 0}
+  ul,ol.list{margin:.3em 0 .6em;padding-left:1.25em}
+  li{margin:.22em 0}
+  li::marker{color:#b3a271}
+  strong{font-weight:600}
+  .term{font-weight:600;color:var(--ink)}
+  code,.mono{font-family:"JetBrains Mono",monospace;font-size:.9em;background:#eceadf;
+    padding:1px 6px;border-radius:5px}
+
+  /* ---------- Callout boxes ---------- */
+  .box{border-radius:10px;padding:13px 16px 13px 44px;margin:14px 0;position:relative;
+    font-size:14.5px;border:1px solid}
+  .box .lbl{font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.14em;
+    text-transform:uppercase;font-weight:700;display:block;margin-bottom:3px}
+  .box::before{position:absolute;left:14px;top:13px;font-size:16px;line-height:1}
+  .def{background:var(--def-bg);border-color:#bfe0da;color:#0c3f3a}
+  .def .lbl{color:var(--def)}
+  .def::before{content:"§";color:var(--def);font-weight:700;font-family:"Fraunces",serif;font-size:19px;top:11px}
+  .flag{background:var(--flag-bg);border-color:#ecd3a6}
+  .flag .lbl{color:var(--flag)}
+  .flag::before{content:"★";color:var(--flag)}
+  .warn{background:var(--warn-bg);border-color:#e6c2c6;color:#5f1a22}
+  .warn .lbl{color:var(--warn)}
+  .warn::before{content:"!";color:var(--warn);font-weight:700}
+
+  /* ---------- Tables ---------- */
+  .tbl{overflow-x:auto;margin:14px 0}
+  table{border-collapse:collapse;width:100%;font-size:14px}
+  th,td{border:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top}
+  thead th{background:#eef0f6;color:var(--ink);font-weight:600;font-size:12.5px;
+    letter-spacing:.02em}
+  tbody tr:nth-child(even){background:#faf8f2}
+  td .mono{background:transparent;padding:0}
+
+  .formula{font-family:"JetBrains Mono",monospace;background:#141d33;color:#f3ecd8;
+    padding:12px 16px;border-radius:9px;font-size:14.5px;margin:12px 0;display:inline-block}
+
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:720px){.two{grid-template-columns:1fr}}
+
+  /* ---------- Case-Train quiz ---------- */
+  .ct-intro{background:var(--flag-bg);border:1px solid #ecd3a6;border-radius:10px;
+    padding:12px 16px;margin:0 0 18px;font-size:14px;color:#5c3a08}
+  .q{background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:0;margin:0 0 16px;box-shadow:var(--shadow);overflow:hidden}
+  .q-head{background:#eef0f6;padding:9px 18px;display:flex;gap:12px;align-items:center;
+    border-bottom:1px solid var(--line)}
+  .q-num{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:12.5px;color:var(--accent)}
+  .q-type{font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.1em;
+    text-transform:uppercase;color:#8a8674;border:1px solid var(--line);border-radius:20px;padding:2px 9px}
+  .q-body{padding:16px 18px 4px;font-weight:500}
+  .q-opts{padding:8px 18px 6px;display:flex;flex-direction:column;gap:8px}
+  .opt{display:flex;gap:11px;align-items:flex-start;border:1px solid var(--line);
+    border-radius:9px;padding:9px 13px;cursor:pointer;background:#fff;transition:.12s;font-size:14.5px}
+  .opt:hover{border-color:#b9b3a1;background:#fbfaf5}
+  .opt .mark{width:18px;height:18px;border:2px solid #b6b0a0;border-radius:5px;flex:0 0 auto;
+    margin-top:2px;display:flex;align-items:center;justify-content:center;font-size:12px;color:#fff}
+  .opt.tf .mark{border-radius:50%}
+  .opt.selected{border-color:var(--accent);background:#eef1fa}
+  .opt.selected .mark{background:var(--accent);border-color:var(--accent)}
+  .opt.selected .mark::after{content:"✓"}
+  .opt .why{display:none;margin-top:6px;font-size:13px;color:var(--ink-soft);
+    padding-top:6px;border-top:1px dashed var(--line)}
+  .q.revealed .opt{cursor:default}
+  .q.revealed .opt .why{display:block}
+  .q.revealed .opt.correct{border-color:#7cc0b5;background:var(--def-bg)}
+  .q.revealed .opt.correct .mark{background:var(--def);border-color:var(--def)}
+  .q.revealed .opt.correct .mark::after{content:"✓";color:#fff}
+  .q.revealed .opt.wrong{border-color:#dca9af;background:var(--warn-bg)}
+  .q.revealed .opt.wrong .mark{background:var(--warn);border-color:var(--warn)}
+  .q.revealed .opt.wrong .mark::after{content:"✕";color:#fff}
+  .q.revealed .opt.mispick{box-shadow:0 0 0 2px rgba(154,47,58,.35)}
+  .fill{display:flex;flex-direction:column;gap:9px;padding:6px 18px 4px}
+  .fill .row{display:flex;gap:10px;align-items:center;font-size:14px}
+  .fill .row .lab{font-family:"JetBrains Mono",monospace;color:#8a8674;min-width:22px}
+  .fill input,.q textarea{font-family:inherit;font-size:14px;border:1px solid var(--line);
+    border-radius:8px;padding:8px 11px;width:100%;background:#fff;color:var(--ink)}
+  .fill input:focus,.q textarea:focus{outline:2px solid #cdd6ee;border-color:var(--accent)}
+  .fill .suffix{color:var(--ink-soft);white-space:nowrap;font-size:13.5px}
+  .q textarea{margin:6px 18px 0;width:calc(100% - 36px);min-height:88px;resize:vertical}
+  .q-actions{padding:12px 18px 16px}
+  .reveal{font-family:"Inter",sans-serif;font-weight:600;font-size:13.5px;cursor:pointer;
+    background:var(--ink);color:#f4f1e8;border:none;border-radius:8px;padding:9px 16px}
+  .reveal:hover{background:#26324f}
+  .solution{display:none;margin:2px 18px 18px;border-left:3px solid var(--def);
+    background:var(--def-bg);border-radius:0 10px 10px 0;padding:12px 16px;font-size:14px;color:#0c3f3a}
+  .q.revealed .solution{display:block}
+  .solution .sol-lbl{font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.12em;
+    text-transform:uppercase;font-weight:700;color:var(--def);display:block;margin-bottom:5px}
+  .solution ol{margin:6px 0 0;padding-left:1.2em}
+  .solution .ans{font-weight:700;color:var(--ink)}
+  .scenario{background:#f0efe8;border:1px solid var(--line);border-radius:8px;
+    padding:10px 14px;margin:10px 0 2px;font-weight:400;font-size:14px;color:var(--ink-soft)}
+  .scenario ul{margin:.3em 0 0}
+  nav.toc a.ct{font-size:12.5px;color:#8a8674;padding:3px 10px 3px 12px}
+  nav.toc a.ct .n{color:#c9b98a;font-size:10.5px}
+
+  footer{border-top:1px solid var(--line);color:var(--ink-soft);font-size:13px;
+    padding:26px 20px 60px;max-width:1180px;margin:0 auto}
+
+  @media(max-width:900px){
+    .layout{grid-template-columns:1fr;gap:8px}
+    nav.toc{position:static;margin-bottom:8px;border:1px solid var(--line);
+      background:var(--card);border-radius:10px;padding:12px}
+    nav.toc ol{columns:2;column-gap:14px}
+  }
+  @media print{
+    header.top{background:#fff;color:#000;border-bottom:2px solid #000}
+    .eyebrow,header.top p.sub,.chip{color:#000}
+    nav.toc{display:none}.layout{display:block;padding:0}
+    .card{box-shadow:none;break-inside:avoid}
+    .box,table{break-inside:avoid}
+    body{font-size:11pt}
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="eyebrow">Spezielle Gebiete der Psychologie · VL Grundgeiger</div>
+    <h1>Klausur-Zusammenfassung SGP</h1>
+    <p class="sub">Kompakter, prüfungsorientierter Überblick über alle Vorlesungsthemen – Definitionen, Prinzipien, Modelle und die Tabellen, aus denen sich gut Fragen bauen lassen. Grundlage sind ausschließlich die Vorlesungsfolien (02–12).</p>
+    <div class="examline">
+      <span class="chip">Klausur: <b>Mi 29.07.2026, 10:00</b></span>
+      <span class="chip">Dauer: <b>90 min</b></span>
+      <span class="chip">Z6, HS 0.001</span>
+      <span class="chip">Formate: <b>offen · wahr/falsch · Ausfüllen/Tabelle</b></span>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+<nav class="toc">
+  <p class="tochead">Themen</p>
+  <ol>
+    <li><a href="#t1"><span class="n">02</span><span>Motivation</span></a></li>
+    <li><a class="ct" href="#ct-motivation"><span class="n">▸</span><span>Case-Train Motivation</span></a></li>
+    <li><a href="#t2"><span class="n">03</span><span>Emotion</span></a></li>
+    <li><a class="ct" href="#ct-emotion"><span class="n">▸</span><span>Case-Train Emotion</span></a></li>
+    <li><a href="#t3"><span class="n">04</span><span>Persönlichkeit I</span></a></li>
+    <li><a class="ct" href="#ct-p1"><span class="n">▸</span><span>Case-Train Persönlichkeit I</span></a></li>
+    <li><a href="#t4"><span class="n">05</span><span>Persönlichkeit II (Fähigkeit)</span></a></li>
+    <li><a class="ct" href="#ct-p2"><span class="n">▸</span><span>Case-Train Persönlichkeit II</span></a></li>
+    <li><a href="#t5"><span class="n">06</span><span>Kultur</span></a></li>
+    <li><a class="ct" href="#ct-kultur"><span class="n">▸</span><span>Case-Train Kultur</span></a></li>
+    <li><a href="#t6"><span class="n">07</span><span>Altern</span></a></li>
+    <li><a class="ct" href="#ct-altern"><span class="n">▸</span><span>Case-Train Altern</span></a></li>
+    <li><a href="#t7"><span class="n">08</span><span>Sozialer Einfluss</span></a></li>
+    <li><a class="ct" href="#ct-einfluss"><span class="n">▸</span><span>Case-Train Sozialer Einfluss</span></a></li>
+    <li><a href="#t8"><span class="n">09</span><span>Soziale Einstellungen</span></a></li>
+    <li><a class="ct" href="#ct-einstellung"><span class="n">▸</span><span>Case-Train Einstellungen</span></a></li>
+    <li><a href="#t9"><span class="n">10</span><span>Gruppe &amp; Kommunikation</span></a></li>
+    <li><a class="ct" href="#ct-gruppe"><span class="n">▸</span><span>Case-Train Gruppe &amp; Komm.</span></a></li>
+    <li><a href="#t10"><span class="n">11</span><span>Anforderung &amp; Auswahl</span></a></li>
+    <li><a class="ct" href="#ct-abo1"><span class="n">▸</span><span>Case-Train ABO I</span></a></li>
+    <li><a href="#t11"><span class="n">12</span><span>Training &amp; Evaluation</span></a></li>
+    <li><a class="ct" href="#ct-abo2"><span class="n">▸</span><span>Case-Train ABO II</span></a></li>
+    <li><a href="#probe"><span class="n">✎</span><span>Probefragen (Folie 12)</span></a></li>
+  </ol>
+</nav>
+<main>
+<section class="topic" id="t1">
+  <h2><span class="num">02</span> Motivation</h2>
+  <p class="lead">Drei Leitfragen der Vorlesung: <em>Was treibt uns an?</em> (Kraft/Energie) · <em>Wie entscheiden wir uns?</em> (rationale Kalkulation) · <em>Was motiviert Verhalten?</em> (Inhaltstheorien) – plus Flow.</p>
+
+  <div class="card">
+    <h3>Grundlagen</h3>
+    <div class="box def"><span class="lbl">Definition · Gegenstand</span>
+      Motivationspsychologie erklärt <strong>absichtliches, zielgerichtetes Handeln</strong> – nicht unwillkürliche Verhaltensweisen (z. B. Reflexe) oder physiologische Vorgänge (z. B. Schwitzen).</div>
+    <h4>Drei Aspekte des Verhaltens</h4>
+    <ul>
+      <li><span class="term">Richtung / Wahl</span> – wofür entscheidet man sich?</li>
+      <li><span class="term">Intensität / Anstrengung</span> – wie viel Energie?</li>
+      <li><span class="term">Dauer</span> – wie lange wird es aufrechterhalten?</li>
+    </ul>
+    <p>Verhalten <em>verstehen</em> (Gründe, Überzeugungen) und <em>erklären</em> (Ursachen, Anreize, Motive).</p>
+  </div>
+
+  <div class="card">
+    <h3>Motivation als Kraft/Energiequelle – Triebtheorie (Hull, 1943)</h3>
+    <ul>
+      <li>Behavioristischer Ansatz, aus Tierexperimenten.</li>
+      <li><span class="term">Bedürfnis (need) → Trieb (drive)</span>.</li>
+      <li>Der <span class="term">Trieb</span> gibt nur die <strong>Intensität</strong> an.</li>
+      <li>Die <span class="term">Gewohnheit (habit)</span> gibt die <strong>Richtung</strong> an.</li>
+      <li>Verknüpfung durch <strong>Multiplikation</strong> (nicht Addition!).</li>
+      <li>Erweiterung: <span class="term">Anreiz</span>-Effekt kommt hinzu; alles sind <strong>interne Zustände</strong>.</li>
+    </ul>
+    <div class="formula">Verhalten = Trieb × Gewohnheit × Anreiz</div>
+    <div class="box flag"><span class="lbl">Prüfungsfrage möglich (Probefrage 1!)</span>
+      „Was bedeuten Trieb und Gewohnheit?“ → Trieb = nur Intensität; Gewohnheit = Richtung / welches Verhalten gezeigt wird. Merke: <strong>Multiplikation</strong>, und der <strong>Anreiz-Term</strong> gehört dazu.</div>
+  </div>
+
+  <div class="card">
+    <h3>Kognitive Wende &amp; rationale Kalkulation</h3>
+    <div class="two">
+      <div><h4>Vor der kognitiven Wende</h4>
+        <ul><li>willentlich nicht kontrollierbar</li><li>„Energie“, auf Zielzustände gerichtet</li><li>unflexibles Verhalten</li><li>Frage: <em>Was aktiviert Verhalten?</em></li></ul></div>
+      <div><h4>Nach der kognitiven Wende</h4>
+        <ul><li>rationale Entscheidungen</li><li>subjektiver Nutzen wird maximiert</li><li>informiert über Verhaltensoptionen</li><li>Frage: <em>Wie entscheidet sich jemand?</em></li></ul></div>
+    </div>
+    <h4>Ökonomische Modelle der Nutzenmaximierung</h4>
+    <ul>
+      <li><code>u(x)</code> = subjektiver Nutzenwert eines Ergebnisses x → x wird y vorgezogen, wenn <code>u(x) &gt; u(y)</code>.</li>
+      <li>Nutzen einer Handlung = gewichtete Summe: <code>u(H) = p·u(x) + q·u(y) + r·u(z) + …</code></li>
+      <li>Gewählt wird die Handlung mit dem <strong>größten u(H)</strong>.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Inhaltstheorien – Was motiviert Verhalten?</h3>
+    <div class="two">
+      <div>
+        <div class="box def"><span class="lbl">Motiv</span>Affektbezogene, <strong>zeitlich stabile</strong> Vorliebe/Empfänglichkeit für thematisch ähnliche Anreize; <strong>dispositional</strong> (äußert sich nur mit passender Situation); lenkt die Wahrnehmung.</div>
+      </div>
+      <div>
+        <div class="box def"><span class="lbl">Motivation</span>Meist <strong>kurzfristiger</strong> Zustand eines Organismus, der aktiv auf ein bestimmtes Ergebnis orientiert ist.</div>
+      </div>
+    </div>
+    <p><strong>Prozessmodell:</strong> Person (Motive) + Situation (potenzielle Anreize) → aktuelle Motivation → Verhalten.</p>
+    <h4>Überblick der Ansätze</h4>
+    <ul>
+      <li>Motivlisten (Murray, 1938); Maslow (1943)</li>
+      <li><span class="term">3 Basismotive</span> (Schultheiss, 2008): <strong>Leistung, Macht, Bindung</strong></li>
+      <li><span class="term">Self-Determination Theory</span> (Ryan &amp; Deci, 2000)</li>
+      <li><span class="term">Be-Goals</span> (Carver &amp; Scheier, 1989; Hassenzahl, 2010)</li>
+    </ul>
+    <h4>Messung von Motiven</h4>
+    <ul>
+      <li><strong>Direkt/explizit:</strong> Personality Research Form (PRF, Jackson 1974); UNeedS-Fragebogen (13 fundamental needs, Wolf et al. 2022)</li>
+      <li><strong>Indirekt/implizit:</strong> Thematischer Apperzeptionstest (TAT, Murray 1943)</li>
+      <li>Vergleich schwierig; <strong>indirekte</strong> Verfahren bewähren sich für Verhaltensvorhersage über sehr lange Zeiträume.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Die drei Basismotive</h3>
+    <div class="tbl"><table>
+      <thead><tr><th>Motiv</th><th>Kern</th><th>Funktion (proximal / ultimativ)</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Leistung</strong> (McClelland)</td><td>eigene Tüchtigkeit steigern/hochhalten, wo ein Gütemaßstab gilt (gelingen/misslingen möglich; Heckhausen 1965)</td><td>Stolz, Spaß, korreliert mit Wohlstand / erhöhte Überlebens- &amp; Fortpflanzungschancen</td></tr>
+        <tr><td><strong>Macht</strong> (Weber 1922)</td><td>eigenen Willen auch gegen Widerstreben durchsetzen; <em>personalisiert</em> vs. <em>sozialisiert</em></td><td>hohe Statuspositionen / erhöhte Überlebens- &amp; Fortpflanzungschancen</td></tr>
+        <tr><td><strong>Bindung</strong></td><td><em>Anschluss</em>motiv (neue Kontakte) vs. <em>Intimitäts</em>motiv (bestehende Beziehungen vertiefen, McAdams 1982)</td><td>Fremde zu Vertrauten machen, Harmonie erhalten / Selbst- &amp; Arterhaltung</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="card">
+    <h3>Self-Determination Theory (Ryan &amp; Deci, 2000)</h3>
+    <p>Drei psychologische Grundbedürfnisse: <span class="term">Kompetenz · Autonomie · Bindung</span>. Positives Feedback befriedigt sie → intrinsische Motivation; negatives Feedback nicht. <strong>Attribution von Ursachen</strong> ist entscheidend.</p>
+    <div class="tbl"><table>
+      <thead><tr><th>Bedürfnis</th><th>Negativ für intrinsische Motivation</th><th>Positiv für intrinsische Motivation</th></tr></thead>
+      <tbody>
+        <tr><td>Kompetenz</td><td>keine Selbstwirksamkeit</td><td>Selbstwirksamkeit</td></tr>
+        <tr><td>Autonomie</td><td>Drohung, Deadlines, Druck, extrinsische Belohnung</td><td>Wahl, Anerkennung, Gelegenheit zu entscheiden</td></tr>
+        <tr><td>Bindung</td><td>Desinteresse von Bezugspersonen</td><td>Interesse von Bezugspersonen</td></tr>
+      </tbody>
+    </table></div>
+    <div class="box warn"><span class="lbl">Einschränkung</span>Intrinsische Motivation greift nur für Aufgaben, die persönlich interessant, neu, fordernd oder ansprechend sind. Für den (größeren) Rest: <strong>Kontinuum der Regulation</strong> von external reguliert (Belohnung/Bestrafung) → Vermeidung von Schuld/Angst → Handeln nach eigenen Werten → Handeln als Teil des Selbstkonzepts.</div>
+  </div>
+
+  <div class="card">
+    <h3>Be-Goals (Hassenzahl, 2010) – hedonische Qualität</h3>
+    <ul>
+      <li><span class="term">Be-Goals</span> = selbstreferentielle Ziele (wer will ich sein?) → oberste Ebene</li>
+      <li><span class="term">Do-Goals</span> = Handlungsziele</li>
+      <li><span class="term">Motor-Goals</span> = sensomotorisch (untere Ebene)</li>
+    </ul>
+    <p>Drei Motive für hedonische Qualität bei interaktiven Produkten (Hassenzahl, 2003): <span class="term">Stimulation</span> (Neuheit, Wachstum), <span class="term">Identifikation</span> (Selbstdarstellung, Verbindung) und <span class="term">Evocation/Beschwörung</span> (Erinnerungen, Symbolisierung).</p>
+    <div class="box flag"><span class="lbl">UX-Bezug</span>Verbindet Motivationstheorie mit HCI/UX – wichtig für die Übung Motivation &amp; UX.</div>
+  </div>
+
+  <div class="card">
+    <h3>Flow (Csíkszentmihályi, 1975)</h3>
+    <div class="box def"><span class="lbl">Definition</span>Flow ist der psychische Zustand voller Energie, sehr vertieft und voller Lust einer Tätigkeit nachzugehen.</div>
+    <div class="two">
+      <div><h4>Beschreibung</h4>
+        <ul><li>intensive, fokussierte Konzentration</li><li>Verschmelzung von Aktion &amp; Aufmerksamkeit</li><li>keine selbstreflektierende Wahrnehmung mehr</li><li>gefühlte Kontrolle, Verlust des Zeitgefühls</li><li>Mühelosigkeit, „intrinsische“ Befriedigung</li></ul></div>
+      <div><h4>Voraussetzungen</h4>
+        <ul><li><strong>klare Ziele</strong> (Richtung/Struktur)</li><li><strong>deutliches, sofortiges Feedback</strong> (erlaubt Anpassung)</li><li><strong>Aufgabe passend zu Fähigkeiten</strong> – Schwierigkeit liegt <em>leicht über</em> der Fähigkeit</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="topic" id="ct-motivation">
+  <h2><span class="num">▸</span> Case-Train: Motivation</h2>
+  <p class="lead">Die Original-Fragen aus dem Case-Train. Erst selbst beantworten (anklicken / eintippen), dann „Lösung aufdecken". Bei Ankreuzfragen werden nach dem Aufdecken alle Optionen grün/rot markiert und einzeln begründet.</p>
+  <div class="ct-intro">★ Lösungen sind aus den Vorlesungsfolien (Deck 02) abgeleitet. Bei jeder Aussage steht, <strong>warum</strong> sie richtig oder falsch ist.</div>
+
+  <div class="q" data-type="tf">
+    <div class="q-head"><span class="q-num">Frage 1</span><span class="q-type">wahr / falsch</span></div>
+    <div class="q-body">„Gegenstand der Motivationspsychologie ist es, Erklärungen für absichtliche und unwillkürliche Handlungen zu finden."</div>
+    <div class="q-opts">
+      <div class="opt tf" data-correct="false"><span class="mark"></span><div>wahr<div class="why">Falsch, weil hier <em>unwillkürliche</em> Handlungen mit hineingenommen werden.</div></div></div>
+      <div class="opt tf" data-correct="true"><span class="mark"></span><div>falsch<div class="why">Richtig. Die Motivationspsychologie erklärt <strong>absichtliches, zielgerichtetes Handeln</strong> – ausdrücklich <strong>nicht</strong> unwillkürliche Verhaltensweisen (z. B. Reflexe) oder physiologische Vorgänge (z. B. Schwitzen). Das eingefügte „und unwillkürliche" macht die Aussage falsch.</div></div></div>
+    </div>
+    <div class="q-actions"><button class="reveal">Lösung aufdecken</button></div>
+    <div class="solution"><span class="sol-lbl">Lösung</span>Die Aussage ist <span class="ans">falsch</span>. Motivationspsychologie = Erklärung <strong>absichtlichen, zielgerichteten</strong> Handelns, nicht unwillkürlicher Verhaltensweisen/physiologischer Vorgänge.</div>
+  </div>
+
+  <div class="q" data-type="fill">
+    <div class="q-head"><span class="q-num">Frage 2</span><span class="q-type">Lücken · 3 Aspekte</span></div>
+    <div class="q-body">Nennen Sie die 3 Aspekte des Verhaltens, die in der Motivationspsychologie untersucht werden.</div>
+    <div class="fill">
+      <div class="row"><span class="lab">1</span><input type="text" placeholder="…"><span class="suffix">des Verhaltens</span></div>
+      <div class="row"><span class="lab">2</span><input type="text" placeholder="…"><span class="suffix">des Verhaltens</span></div>
+      <div class="row"><span class="lab">3</span><input type="text" placeholder="…"><span class="suffix">des Verhaltens</span></div>
+    </div>
+    <div class="q-actions"><button class="reveal">Lösung aufdecken</button></div>
+    <div class="solution"><span class="sol-lbl">Lösung</span>
+      <ol><li><span class="ans">Richtung / Wahl</span></li><li><span class="ans">Intensität / Anstrengung</span></li><li><span class="ans">Dauer</span></li></ol>
+    </div>
+  </div>
+
+  <div class="q" data-type="fill">
+    <div class="q-head"><span class="q-num">Frage 3</span><span class="q-type">Lücken · Hull</span></div>
+    <div class="q-body">Laut der Triebtheorie von Hull ist die Stärke eines Verhaltens durch die Kombination aus (1) und (2) definiert.</div>
+    <div class="fill">
+      <div class="row"><span class="lab">(1)</span><input type="text" placeholder="…"></div>
+      <div class="row"><span class="lab">(2)</span><input type="text" placeholder="…"></div>
+    </div>
+    <div class="q-actions"><button class="reveal">Lösung aufdecken</button></div>
+    <div class="solution"><span class="sol-lbl">Lösung</span>
+      (1) <span class="ans">Trieb (drive)</span> &nbsp;·&nbsp; (2) <span class="ans">Gewohnheit (habit)</span>. &nbsp;→ Verhalten = Trieb × Gewohnheit (multiplikativ). Hinweis: In der erweiterten Formel kommt noch der <em>Anreiz</em> hinzu, gefragt sind hier aber die zwei Kernbegriffe.</div>
+  </div>
+
+  <div class="q" data-type="fill">
+    <div class="q-head"><span class="q-num">Frage 4</span><span class="q-type">Lücken · Hull</span></div>
+    <div class="q-body">Laut dieser Theorie gibt der Trieb die (1) an, während die Gewohnheit die (2) definiert.</div>
+    <div class="fill">
+      <div class="row"><span class="lab">(1)</span><input type="text" placeholder="…"></div>
+      <div class="row"><span class="lab">(2)</span><input type="text" placeholder="…"></div>
+    </div>
+    <div class="q-actions"><button class="reveal">Lösung aufdecken</button></div>
+    <div class="solution"><span class="sol-lbl">Lösung</span>
+      (1) <span class="ans">Intensität</span> &nbsp;·&nbsp; (2) <span class="ans">Richtung</span>. &nbsp;Der Trieb liefert nur die Intensität, die Gewohnheit bestimmt, welches Verhalten gezeigt wird.</div>
+  </div>
+
+  <div class="q" data-type="open">
+    <div class="q-head"><span class="q-num">Frage 5</span><span class="q-type">offen</span></div>
+    <div class="q-body">Erklären Sie kurz den Zusammenhang zwischen Motiv und Motivation.</div>
+    <textarea placeholder="Deine Antwort …"></textarea>
+    <div class="q-actions"><button class="reveal">Musterlösung aufdecken</button></div>
+    <div class="solution"><span class="sol-lbl">Musterlösung (Folien)</span>
+      Ein <span class="ans">Motiv</span> ist eine <strong>zeitlich stabile, affektbezogene Disposition</strong> – eine Vorliebe/Empfänglichkeit für eine Klasse thematisch ähnlicher Anreize; es lenkt die Wahrnehmung und äußert sich nur in Verbindung mit einer passenden Situation. <span class="ans">Motivation</span> ist dagegen ein meist <strong>kurzfristiger Zustand</strong>, der aktiv auf ein bestimmtes Ergebnis orientiert ist. Zusammenhang: <strong>Person (Motive) + Situation (potenzielle Anreize) → aktuelle Motivation → Verhalten.</strong> Ein Motiv wird also erst durch eine passende Situation (Anreiz) aktiviert und ergibt dann die aktuelle Motivation.</div>
+  </div>
+
+  <div class="q" data-type="fill">
+    <div class="q-head"><span class="q-num">Frage 6</span><span class="q-type">Lücken · Basismotive</span></div>
+    <div class="q-body">Nennen Sie die drei Basismotive nach Schultheiss (2008).</div>
+    <div class="fill">
+      <div class="row"><span class="lab">1</span><input type="text" placeholder="…"></div>
+      <div class="row"><span class="lab">2</span><input type="text" placeholder="…"></div>
+      <div class="row"><span class="lab">3</span><input type="text" placeholder="…"></div>
+    </div>
+    <div class="q-actions"><button class="reveal">Lösung aufdecken</button></div>
+    <div class="solution"><span class="sol-lbl">Lösung</span>
+      <span class="ans">Leistung</span> · <span class="ans">Macht</span> · <span class="ans">Bindung</span>.</div>
+  </div>
+
+  <div class="q" data-type="order">
+    <div class="q-head"><span class="q-num">Frage 7</span><span class="q-type">Reihenfolge · Maslow</span></div>
+    <div class="q-body">Ein Mann strandet auf einer einsamen Insel. Bringen Sie seine Handlungen gemäß der Maslowschen Bedürfnispyramide in die richtige Reihenfolge (1 = unterste Stufe). Nur den Buchstaben eintragen.
+      <ul style="margin-top:8px;font-weight:400">
+        <li><strong>a)</strong> empfindet ein Bedürfnis nach anderen Menschen, erkundet die Insel nach weiteren Personen</li>
+        <li><strong>b)</strong> betrachtet seine Erfolge mit Stolz, überzeugt, überleben zu können</li>
+        <li><strong>c)</strong> sucht nach Nahrung, Trinkwasser und einer Schlafmöglichkeit</li>
+        <li><strong>d)</strong> akzeptiert seine Lage, legt einen Garten an und erlernt neue Fähigkeiten</li>
+        <li><strong>e)</strong> baut eine Hütte, um vor Stürmen und wilden Tieren geschützt zu sein</li>
+      </ul>
+    </div>
+    <div class="fill">
+      <div class="row"><span class="lab">1.</span><input type="text" placeholder="Buchstabe"></div>
+      <div class="row"><span class="lab">2.</span><input type="text" placeholder="Buchstabe"></div>
+      <div class="row"><span class="lab">3.</span><input type="text" placeholder="Buchstabe"></div>
+      <div class="row"><span class="lab">4.</span><input type="text" placeholder="Buchstabe"></div>
+      <div class="row"><span class="lab">5.</span><input type="text" placeholder="Buchstabe"></div>
+    </div>
+    <div class="q-actions"><button class="reveal">Lösung aufdecken</button></div>
+    <div class="solution"><span class="sol-lbl">Lösung</span>
+      <ol>
+        <li><span class="ans">c</span> – physiologische Bedürfnisse (Nahrung, Wasser, Schlaf)</li>
+        <li><span class="ans">e</span> – Sicherheitsbedürfnisse (Schutz durch Hütte)</li>
+        <li><span class="ans">a</span> – soziale Bedürfnisse / Zugehörigkeit (Kontakt zu anderen)</li>
+        <li><span class="ans">b</span> – Individualbedürfnisse / Wertschätzung (Stolz, Selbstachtung)</li>
+        <li><span class="ans">d</span> – Selbstverwirklichung (Fähigkeiten erlernen, gestalten)</li>
+      </ol>
+      Reihenfolge: <span class="ans">c – e – a – b – d</span>. <em>(Maslow wird auf der Folie nur genannt; die Stufenlogik ist Standard und hier zur Kontrolle ausgeführt.)</em></div>
+  </div>
+
+  <div class="q" data-type="multi">
+    <div class="q-head"><span class="q-num">Frage 8</span><span class="q-type">Mehrfachauswahl · SDT</span></div>
+    <div class="q-body">Welche der folgenden Aussagen sind laut der Self-Determination Theory nach Ryan &amp; Deci (2000) korrekt?</div>
+    <div class="q-opts">
+      <div class="opt" data-correct="false"><span class="mark"></span><div>Macht ist ein Grundbedürfnis bzw. ein Basismotiv.<div class="why">Falsch. Die drei SDT-Grundbedürfnisse sind <strong>Kompetenz, Autonomie, Bindung</strong>. „Macht" gehört zu den Basismotiven nach Schultheiss, nicht zur SDT.</div></div></div>
+      <div class="opt" data-correct="false"><span class="mark"></span><div>Das Erleben von Selbstwirksamkeit steigert die extrinsische Motivation.<div class="why">Falsch. Selbstwirksamkeit (= befriedigte Kompetenz) steigert die <strong>intrinsische</strong> Motivation, nicht die extrinsische.</div></div></div>
+      <div class="opt" data-correct="true"><span class="mark"></span><div>Freiheit und Entscheidungsgewalt tragen zur Befriedigung des Grundbedürfnisses der Autonomie bei.<div class="why">Richtig. Autonomie wird durch Wahl, Anerkennung und die Gelegenheit, sich zu entscheiden, befriedigt.</div></div></div>
+      <div class="opt" data-correct="true"><span class="mark"></span><div>Interesse von Bezugspersonen hat einen positiven Einfluss auf die intrinsische Motivation.<div class="why">Richtig. Beim Bedürfnis Bindung wirkt Interesse von Bezugspersonen positiv (Desinteresse negativ).</div></div></div>
+      <div class="opt" data-correct="true"><span class="mark"></span><div>Das Erklärungspotenzial der Theorie beschränkt sich auf interessante, fordernde, ansprechende Aufgaben.<div class="why">Richtig. Intrinsische Motivation greift nur für persönlich interessante, neue, fordernde oder ansprechende Aufgaben – für den „größeren Rest" braucht es das Regulations-Kontinuum.</div></div></div>
+    </div>
+    <div class="q-actions"><button class="reveal">Lösung aufdecken</button></div>
+    <div class="solution"><span class="sol-lbl">Lösung</span>Korrekt sind <span class="ans">Aussage 3, 4 und 5</span>. Falsch: 1 (Macht ≠ SDT-Bedürfnis) und 2 (Selbstwirksamkeit → <em>intrinsische</em>, nicht extrinsische Motivation).</div>
+  </div>
+
+  <div class="q" data-type="multi">
+    <div class="q-head"><span class="q-num">Frage 9</span><span class="q-type">Mehrfachauswahl · Flow</span></div>
+    <div class="q-body">Welche der folgenden Aussagen in Bezug auf Flow sind korrekt?</div>
+    <div class="q-opts">
+      <div class="opt" data-correct="true"><span class="mark"></span><div>Im Zustand des Flow nimmt das Zeitgefühl ab.<div class="why">Richtig. Zur Beschreibung von Flow gehört der <strong>Verlust des Zeitgefühls</strong>.</div></div></div>
+      <div class="opt" data-correct="false"><span class="mark"></span><div>Flow geht mit einer extrinsischen Befriedigung einher.<div class="why">Falsch. Flow geht mit <strong>intrinsischer</strong> Befriedigung einher.</div></div></div>
+      <div class="opt" data-correct="false"><span class="mark"></span><div>Flow entsteht, wenn die eigenen Fähigkeiten hoch sind und die Schwierigkeit der Aufgabe gering ist.<div class="why">Falsch. Flow entsteht, wenn die Aufgabe zu den Fähigkeiten passt und die <strong>Schwierigkeit leicht über der Fähigkeit</strong> liegt. Hohe Fähigkeit + geringe Schwierigkeit → Langeweile, nicht Flow.</div></div></div>
+      <div class="opt" data-correct="true"><span class="mark"></span><div>Flow hat einen negativen Einfluss auf die Selbstreflexion.<div class="why">Richtig. Im Flow gibt es <strong>keine selbstreflektierende Wahrnehmung</strong> mehr – die Selbstreflexion wird also reduziert.</div></div></div>
+    </div>
+    <div class="q-actions"><button class="reveal">Lösung aufdecken</button></div>
+    <div class="solution"><span class="sol-lbl">Lösung</span>Korrekt sind <span class="ans">Aussage 1 und 4</span>. Falsch: 2 (Flow = intrinsisch) und 3 (Schwierigkeit liegt leicht <em>über</em> der Fähigkeit).</div>
+  </div>
+</section>
+
+<section class="topic" id="t2">
+  <h2><span class="num">03</span> Emotion</h2>
+  <p class="lead">Fünf Leitfragen: Was sind Emotionen? · Wie misst man sie? · Wozu? · Wie entstehen sie? · Wie kontrolliert man sie?</p>
+
+  <div class="card">
+    <h3>Was sind Emotionen?</h3>
+    <div class="box def"><span class="lbl">Arbeitsdefinition</span>Emotionen sind <strong>objektgerichtete, unwillkürlich ausgelöste affektive Reaktionen</strong>, die mit zeitlich befristeten Veränderungen des Erlebens und Verhaltens einhergehen.</div>
+    <ul>
+      <li>Emotionen sind <strong>Motivatoren</strong> und haben <strong>Signalfunktion</strong>.</li>
+      <li>Abgrenzung von <span class="term">Stimmungslagen</span> und <span class="term">emotionaler Disposition (Temperament)</span>.</li>
+    </ul>
+    <div class="box flag"><span class="lbl">Modell</span><strong>5-Komponenten-Modell der Emotion:</strong> kognitive Bewertung (appraisal), physiologische Erregung, motivationale Komponente (Handlungstendenzen), Ausdruckskomponente (Mimik/Motorik) und subjektives Gefühl/Erleben. <em>(Diagramm-Folie – exakte Beschriftung an der Foliengrafik gegenprüfen.)</em></div>
+    <h4>Erleben – zwei Zugänge</h4>
+    <ul>
+      <li><span class="term">Kategorial:</span> z. B. Basisemotionen.</li>
+      <li><span class="term">Dimensional:</span> Circumplex-/Kreismodell mit den Achsen <strong>Erregung (Arousal)</strong> und <strong>Valenz (Pleasure)</strong>.</li>
+    </ul>
+    <h4>Ausdruck</h4>
+    <ul>
+      <li><strong>7 kulturübergreifend erkannte Emotionen</strong> (Ekman &amp; Friesen, 1986): Furcht, Traurigkeit, Verachtung, Fröhlichkeit, Überraschung, Wut, Ekel.</li>
+      <li>Babys zeigen kulturübergreifend positive/negative Valenz; Blinde können Emotionen „zeigen“.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Wie misst man Emotionen? – 3 Zugänge</h3>
+    <div class="tbl"><table>
+      <thead><tr><th>Zugang</th><th>Beispiele</th><th>Probleme</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Charakter. Erleben</strong> (subjektive Einschätzung)</td><td>Fragebögen, Ratings; PANAS (Watson &amp; Clark), Lang (1995)</td><td>Wörter vage/vieldeutig; soziale Erwünschtheit; Emotion vs. Stimmung; nur retrospektiv</td></tr>
+        <tr><td><strong>Physiologische Veränderungen</strong></td><td>Herzrate, Atmung, Blutdruck; EEG, EMG, Hautleitfähigkeit, Pupille, Sprache</td><td>ungenaue Messung; kein Zusammenhang spezifische Emotion ↔ Erregung</td></tr>
+        <tr><td><strong>Verhalten</strong></td><td>Mimik (Ausdruck), Handlungen (Motivation), Aufgaben (Kognition)</td><td>gleiches Verhalten aus versch. Ursachen; gute Operationalisierung nötig; Emotion auch ohne Mimik</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="card">
+    <h3>Wozu haben wir Emotionen? – 3 Funktionen</h3>
+    <ul>
+      <li><span class="term">Handlungsleitende Funktion (Motivator)</span> – z. B. Annäherung/Vermeidung (Lidschluss-Reaktion auf pos./neg. Bilder).</li>
+      <li><span class="term">Informative Funktion (Signal)</span> – Relevanz-Detektoren, Überwachungs- und Feedback-Systeme in der Zielverfolgung.</li>
+      <li><span class="term">Sozial-kommunikative Funktion (Signal)</span> – regeln Beziehungen: Befindlichkeit („so fühle ich mich“), Verhaltensabsicht („das tue ich“), Verhaltensaufforderung („das sollst du tun“).</li>
+    </ul>
+    <p>Rahmen: Emotion als <strong>adaptive Reaktion auf wiederkehrende Herausforderungen</strong> in der Umwelt.</p>
+  </div>
+
+  <div class="card">
+    <h3>Wie entstehen Emotionen? – 3 Ansätze</h3>
+    <div class="tbl"><table>
+      <thead><tr><th>Ansatz</th><th>Grundidee</th><th>Ursache der Emotion</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Biologisch</strong></td><td>Emotionen sind angeboren, durch Selektion entstanden; synchron ausgelöst</td><td>Basisemotionen als informationsverarbeitendes System (Domänenspezifität); biol. irrelevante Reize über Konditionierung. <em>Ausnahme James-Lange:</em> „Wir sind traurig, weil wir weinen.“</td></tr>
+        <tr><td><strong>Kognitiv</strong></td><td>Betonen <span class="term">Bewertung (appraisal)</span></td><td>Zielrelevanz (Bedeutung), Zielkongruenz (Passung zu Zielen), Attribution (Verantwortlichkeit/Kontrollierbarkeit)</td></tr>
+        <tr><td><strong>Konstruktivistisch</strong></td><td>Betonen Variabilität <em>innerhalb</em> eines Emotionstyps</td><td>Emotion = Kategorisierung diffuser „Rohgefühle“ (Basisaffekte); Attribution unspezifischer Erregung auf emotionale Ursachen</td></tr>
+      </tbody>
+    </table></div>
+    <div class="box flag"><span class="lbl">Prüfungsformat beachten</span>Der „Vergleich der Ansätze“ (Folien 32/33) ist eine typische Tabellen-/Vergleichsfrage. Kernachse: <em>angeboren/synchron</em> (bio) vs. <em>Bewertung</em> (kognitiv) vs. <em>Kategorisierung von Erregung</em> (konstruktivistisch).</div>
+  </div>
+
+  <div class="card">
+    <h3>Wie kontrolliert man Emotionen? – Gründe für Emotionsregulation</h3>
+    <ul><li>hedonistische Motivation</li><li>funktionale Motivation</li><li>prosoziale Motive</li><li>Selbstschutz</li><li>Eindrucksmanagement</li></ul>
+  </div>
+</section>
+
+<section class="topic" id="ct-emotion">
+  <h2><span class="num">▸</span> Case-Train: Emotion</h2>
+
+  <div class="q" data-type="fill">
+    <div class="q-head"><span class="q-num">Frage 1</span><span class="q-type">Lücken · Definition</span></div>
+    <div class="q-body">Laut der in der Vorlesung behandelten Definition sind Emotionen (1), (2) ausgelöste (3) Reaktionen, die mit (4) Veränderungen des Erlebens und Verhaltens einhergehen.</div>
+    <div class="fill">
+      <div class="row"><span class="lab">(1)</span><input type="text" placeholder="…"></div>
+      <div class="row"><span class="lab">(2)</span><input type="text" placeholder="…"></div>
+      <div class="row"><span class="lab">(3)</span><input type="text" placeholder="…"></div>
+      <div class="row"><span class="lab">(4)</span><input type="text" placeholder="…"></div>
+    </div>
+    <div class="q-actions"><button class="reveal">Lösung aufdecken</button></div>
+    <div class="solution"><span class="sol-lbl">Lösung</span>
+      (1) <span class="ans">objektgerichtete</span> · (2) <span class="ans">unwillkürlich</span> · (3) <span class="ans">affektive</span> · (4) <span class="ans">zeitlich befristeten</span>.<br>
+      Vollständig: „Emotionen sind objektgerichtete, unwillkürlich ausgelöste affektive Reaktionen, die mit zeitlich befristeten Veränderungen des Erlebens und Verhaltens einhergehen."</div>
+  </div>
+
+  <div class="q" data-type="open">
+    <div class="q-head"><span class="q-num">Frage 2</span><span class="q-type">offen · Anwendung</span></div>
+    <div class="q-body"><div class="scenario">Ernas Katze wurde überfahren. Erna ist sehr traurig und muss weinen. Nach ein paar Stunden geht es ihr wieder besser.</div>
+      Nennen Sie die 4 wichtigen Kriterien nach der Arbeitsdefinition für Emotionen aus der Vorlesung und erklären Sie, warum ein Forscher in diesem Beispiel von einer Emotion sprechen würde.</div>
+    <textarea placeholder="Deine Antwort …"></textarea>
+    <div class="q-actions"><button class="reveal">Musterlösung aufdecken</button></div>
+    <div class="solution"><span class="sol-lbl">Musterlösung</span>
+      <ol>
+        <li><span class="ans">objektgerichtet</span> – Ernas Traurigkeit richtet sich auf ein konkretes Objekt/Ereignis: den Tod der Katze.</li>
+        <li><span class="ans">unwillkürlich ausgelöst</span> – Erna „muss" weinen; die Reaktion tritt ungewollt auf, sie entscheidet sich nicht dafür.</li>
+        <li><span class="ans">affektive Reaktion</span> – es liegt eine gefühlsbetonte Reaktion (Traurigkeit) vor, kein neutraler Gedanke.</li>
+        <li><span class="ans">zeitlich befristet</span> – nach ein paar Stunden geht es ihr wieder besser; die Veränderung von Erleben/Verhalten ist vorübergehend (Abgrenzung zu Stimmung/Temperament).</li>
+      </ol>
+      Da alle vier Kriterien erfüllt sind, würde ein Forscher hier von einer Emotion sprechen.</div>
+  </div>
+
+  <div class="q" data-type="fill">
+    <div class="q-head"><span class="q-num">Frage 3</span><span class="q-type">Zuordnung · 5 Komponenten</span></div>
+    <div class="q-body">Nennen Sie die passende Komponente von Emotion, die sich in den Aussagen zeigt.
+      <div class="scenario"><ul>
+        <li><strong>a)</strong> Ernas Stimme zittert und sie lässt den Kopf hängen, als sie ihrer Mutter von dem Unfall erzählt.</li>
+        <li><strong>b)</strong> Erna macht sich Vorwürfe, da sie ihre Katze aus den Augen gelassen hat, um ein Eis zu kaufen.</li>
+        <li><strong>c)</strong> Erna hat komplett den Appetit auf ihr Eis verloren und ihr wird schlecht.</li>
+        <li><strong>d)</strong> Erna fühlt sich elendig.</li>
+        <li><strong>e)</strong> Erna nimmt sich vor, ihrer Katze eine schöne Beerdigung zu machen und überlegt sich eine Rede.</li>
+      </ul></div></div>
+    <div class="fill">
+      <div class="row"><span class="lab">a)</span><input type="text" placeholder="Komponente"></div>
+      <div class="row"><span class="lab">b)</span><input type="text" placeholder="Komponente"></div>
+      <div class="row"><span class="lab">c)</span><input type="text" placeholder="Komponente"></div>
+      <div class="row"><span class="lab">d)</span><input type="text" placeholder="Komponente"></div>
+      <div class="row"><span class="lab">e)</span><input type="text" placeholder="Komponente"></div>
+    </div>
+    <div class="q-actions"><button class="reveal">Lösung aufdecken</button></div>
+    <div class="solution"><span class="sol-lbl">Lösung</span>
+      <ol>
+        <li>a) <span class="ans">Ausdruck</span> – Stimme, Haltung/Mimik, soziale Kommunikation.</li>
+        <li>b) <span class="ans">Kognition</span> – Bewertung/Ursachenzuschreibung („ich bin schuld").</li>
+        <li>c) <span class="ans">Physiologie</span> – körperliche Reaktion (Appetitverlust, Übelkeit).</li>
+        <li>d) <span class="ans">Erleben</span> – subjektive Erfahrung/Gefühl.</li>
+        <li>e) <span class="ans">Motivation</span> – Handlungsbereitschaft/motivationale Orientierung (Beerdigung planen).</li>
+      </ol></div>
+  </div>
+
+  <div class="q" data-type="fill">
+    <div class="q-head"><span class="q-num">Frage 4</span><span class="q-type">Aufzählung · mind. 5</span></div>
+    <div class="q-body">Nennen Sie mindestens 5 Möglichkeiten, Emotionen über physiologische Veränderungen zu messen.</div>
+    <div class="fill">
+      <div class="row"><span class="lab">1</span><input type="text" placeholder="…"></div>
+      <div class="row"><span class="lab">2</span><input type="text" placeholder="…"></div>
+      <div class="row"><span class="lab">3</span><input type="text" placeholder="…"></div>
+      <div class="row"><span class="lab">4</span><input type="text" placeholder="…"></div>
+      <div class="row"><span class="lab">5</span><input type="text" placeholder="…"></div>
+    </div>
+    <div class="q-actions"><button class="reveal">Lösung aufdecken</button></div>
+    <div class="solution"><span class="sol-lbl">Lösung (aus den Folien, 5 genügen)</span>
+      <span class="ans">Herzrate</span> · <span class="ans">Atemfrequenz</span> · <span class="ans">Blutdruck</span> · <span class="ans">Blutprobe</span> · <span class="ans">EEG</span> (Gehirnaktivität) · <span class="ans">EMG</span> (Muskelkontraktion) · <span class="ans">Hautleitfähigkeit</span> · <span class="ans">Pupillendurchmesser</span> · <span class="ans">Sprache</span>.</div>
+  </div>
+
+  <div class="q" data-type="open">
+    <div class="q-head"><span class="q-num">Frage 5</span><span class="q-type">offen · Messproblem</span></div>
+    <div class="q-body"><div class="scenario">In einer Studie soll die Emotion der Versuchspersonen gemessen werden, nachdem sie „aus Versehen" angerempelt wurden. Es werden Hautleitfähigkeit, Puls und Atemfrequenz gemessen, um herauszufinden, wie wütend die Personen sind. Nach Ausmaß der Erregung werden die Teilnehmenden in die Kategorien „sehr wütend", „wütend", „etwas wütend" und „nicht wütend" eingeteilt.</div>
+      Während der Studie bemerkt eine Praktikantin, dass eine Versuchsperson, die als „sehr wütend" eingestuft wurde, sehr ängstlich und gar nicht wütend aussieht. Was wurde hier übersehen?</div>
+    <textarea placeholder="Deine Antwort …"></textarea>
+    <div class="q-actions"><button class="reveal">Musterlösung aufdecken</button></div>
+    <div class="solution"><span class="sol-lbl">Musterlösung</span>
+      Übersehen wurde das zentrale Problem physiologischer Messung: Es gibt <span class="ans">keinen Zusammenhang zwischen einer spezifischen Emotion und der (unspezifischen) Erregung</span>. Hautleitfähigkeit, Puls und Atemfrequenz zeigen nur, <em>wie stark</em> jemand erregt ist – nicht, <em>welche</em> Emotion vorliegt. Angst erzeugt dieselben Erregungsmuster wie Wut; die Kategorisierung „sehr wütend" allein aufgrund hoher Erregung ist deshalb nicht zulässig.</div>
+  </div>
+
+  <div class="q" data-type="open">
+    <div class="q-head"><span class="q-num">Frage 6</span><span class="q-type">offen · Studiendesign</span></div>
+    <div class="q-body">Was könnte an der Studie verändert werden, um dieses Problem zu beheben?</div>
+    <textarea placeholder="Deine Antwort …"></textarea>
+    <div class="q-actions"><button class="reveal">Musterlösung aufdecken</button></div>
+    <div class="solution"><span class="sol-lbl">Musterlösung</span>
+      Die physiologische Messung sollte mit den anderen Messzugängen <span class="ans">kombiniert</span> werden, um die spezifische Emotion zu identifizieren:
+      <ol>
+        <li><span class="ans">Charakteristisches Erleben</span> – subjektive Einschätzung erheben (Rating/Fragebogen: „Wie wütend waren Sie von 0–10?").</li>
+        <li><span class="ans">Verhalten</span> – Ausdruck beobachten (Mimik: Wut vs. Angst unterscheidbar) und Handlungen erfassen (Annäherung/Konfrontation vs. Rückzug).</li>
+      </ol>
+      Die Physiologie liefert dann die Intensität, Erleben und Verhalten die Qualität der Emotion.</div>
+  </div>
+
+  <div class="q" data-type="fill">
+    <div class="q-head"><span class="q-num">Frage 7</span><span class="q-type">Aufzählung · 3 Funktionen</span></div>
+    <div class="q-body">Nennen Sie die 3 grundlegenden Funktionen von Emotionen.</div>
+    <div class="fill">
+      <div class="row"><span class="lab">1</span><input type="text" placeholder="…"><span class="suffix">Funktion</span></div>
+      <div class="row"><span class="lab">2</span><input type="text" placeholder="…"><span class="suffix">Funktion</span></div>
+      <div class="row"><span class="lab">3</span><input type="text" placeholder="…"><span class="suffix">Funktion</span></div>
+    </div>
+    <div class="q-actions"><button class="reveal">Lösung aufdecken</button></div>
+    <div class="solution"><span class="sol-lbl">Lösung</span>
+      <ol>
+        <li><span class="ans">Handlungsleitende</span> Funktion (Motivator; Annäherung/Vermeidung)</li>
+        <li><span class="ans">Informative</span> Funktion (Signal; Relevanz-Detektoren, Überwachungs-/Feedback-Systeme)</li>
+        <li><span class="ans">Sozial-kommunikative</span> Funktion (Signal; reguliert zwischenmenschliche Beziehungen)</li>
+      </ol></div>
+  </div>
+
+  <div class="q" data-type="fill">
+    <div class="q-head"><span class="q-num">Frage 8</span><span class="q-type">Lücken · Theorieansätze</span></div>
+    <div class="q-body"><div class="scenario">Zur Erklärung, wie Emotionen entstehen, gibt es 3 verschiedene Theorieansätze. Laut (1) Ansätzen sind Emotionen angeboren und durch Selektion entstanden. Glaubt man den (2) Ansätzen, liegt die Ursache für Emotionen in der Veränderung sogenannter Basisaffekte oder auch Rohgefühle. Hier entstehen Emotionen, indem man Erregungszustände auf emotionale Ursachen zurückführt. Die dritte und letzte Variante bilden die (3) Ansätze. Nach dieser Theorie entstehen Emotionen durch die Bewertung von Situationen (appraisal) und werden durch Zielrelevanz, Zielkongruenz und Attribution hervorgerufen.</div>
+      Füllen Sie den Lückentext.</div>
+    <div class="fill">
+      <div class="row"><span class="lab">(1)</span><input type="text" placeholder="…"></div>
+      <div class="row"><span class="lab">(2)</span><input type="text" placeholder="…"></div>
+      <div class="row"><span class="lab">(3)</span><input type="text" placeholder="…"></div>
+    </div>
+    <div class="q-actions"><button class="reveal">Lösung aufdecken</button></div>
+    <div class="solution"><span class="sol-lbl">Lösung</span>
+      (1) <span class="ans">biologischen</span> · (2) <span class="ans">konstruktivistischen</span> · (3) <span class="ans">kognitiven</span>.<br>
+      Merkanker: angeboren/Selektion = biologisch; Basisaffekte/Kategorisierung von Erregung = konstruktivistisch; appraisal/Zielrelevanz/Zielkongruenz/Attribution = kognitiv.</div>
+  </div>
+</section>
+
+<section class="topic" id="t3">
+  <h2><span class="num">04</span> Persönlichkeit I – Klassifikation &amp; Temperament</h2>
+  <p class="lead">Differenzielle Psychologie, Testgütekriterien, Faktorenanalyse, Big Five &amp; NEO, Persönlichkeitstypen, Temperament.</p>
+
+  <div class="card">
+    <h3>Differenzielle vs. Allgemeine Psychologie</h3>
+    <div class="two">
+      <div><h4>Allgemeine Psychologie</h4><ul><li>Gesetzmäßigkeiten, die <strong>allen</strong> gemeinsam sind</li><li>durchschnittliches, abstraktes Individuum</li></ul></div>
+      <div><h4>Differenzielle Psychologie</h4><ul><li><strong>Unterschiede</strong> zwischen Individuen/Gruppen</li><li>individuelle Abweichungen von den allgemeinen Gesetzmäßigkeiten</li></ul></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Testgütekriterien</h3>
+    <div class="tbl"><table>
+      <thead><tr><th>Kriterium</th><th>Leitfrage</th><th>Unterarten</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Objektivität</strong></td><td>Ergebnisse unabhängig von Auswertenden/Situation?</td><td>Durchführungs-, Auswertungs-, Interpretationsobjektivität</td></tr>
+        <tr><td><strong>Reliabilität</strong></td><td>Misst der Test zuverlässig?</td><td>Paralleltest-Reliabilität, Stabilität (Retest), Konsistenz (Cronbachs Alpha)</td></tr>
+        <tr><td><strong>Validität</strong></td><td>Misst er, was er messen <em>soll</em>?</td><td>Inhalts-; kriterienbezogene (konkurrente + prädiktive); Konstrukt- (konvergente + diskriminante)</td></tr>
+      </tbody>
+    </table></div>
+    <div class="box warn"><span class="lbl">Häufige Verwechslung</span>Reliabilität = <em>zuverlässig</em>, Validität = <em>das Richtige</em>. Ein Test kann reliabel, aber nicht valide sein.</div>
+  </div>
+
+  <div class="card">
+    <h3>Faktorenanalyse</h3>
+    <ul>
+      <li>Klassifiziert Variablen nach ihren <strong>korrelativen Beziehungen</strong> in unabhängige Gruppen (Faktoren).</li>
+      <li>Hohe Korrelation <em>innerhalb</em> einer Gruppe, niedrige/keine <em>zwischen</em> den Gruppen.</li>
+      <li>Jeder Gruppe liegt eine <strong>latente Merkmalsdimension (Faktor)</strong> zugrunde.</li>
+      <li><strong>Datenreduzierendes</strong> Verfahren: weniger Faktoren als Variablen.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Big Five</h3>
+    <p>Lexikalischer Ansatz: Allport &amp; Odbert (1936) sammeln ~18.000 Adjektive; Fiske (1949) findet fünf Dimensionen.</p>
+    <div class="tbl"><table>
+      <thead><tr><th>Faktor</th><th>schwach ausgeprägt</th><th>stark ausgeprägt</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Extraversion</strong></td><td>zurückhaltend, reserviert</td><td>gesellig, humorvoll, lebhaft</td></tr>
+        <tr><td><strong>Neurotizismus</strong> (emot. Instabilität)</td><td>selbstsicher, ruhig</td><td>nervös, ängstlich, launenhaft</td></tr>
+        <tr><td><strong>Verträglichkeit</strong></td><td>wettbewerbsorientiert, antagonistisch</td><td>warmherzig, altruistisch, gutmütig</td></tr>
+        <tr><td><strong>Gewissenhaftigkeit</strong></td><td>unbekümmert, nachlässig</td><td>zuverlässig, fleißig, ordentlich</td></tr>
+        <tr><td><strong>Offenheit</strong> (Kultur/Intellekt)</td><td>konservativ, vorsichtig</td><td>wissbegierig, einfallsreich</td></tr>
+      </tbody>
+    </table></div>
+    <h4>NEO-Fragebögen (Costa &amp; McCrae, 1985)</h4>
+    <ul>
+      <li><span class="term">NEO-PI(-R)</span>: 240 Items, erfasst 5 Faktoren <strong>und ihre Facetten</strong>; dt. Version Ostendorf &amp; Angleitner (2003).</li>
+      <li><span class="term">NEO-FFI</span>: Kurzform, 60 Items, nur die 5 Faktoren (<strong>keine</strong> Facetten); 5 Skalen à 12 Items, feste Reihenfolge, 5-stufig; Auswertung = Skalenmittelwert.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Persönlichkeitstypen &amp; Temperament</h3>
+    <h4>Einteilungsvarianten</h4>
+    <ul><li>Extremgruppen · „normale“ Persönlichkeit</li><li><strong>Prototypenbildung</strong> (Zuweisung nach Korrelationsstärke zum Prototyp)</li><li><strong>Clusteranalyse</strong> (min. Unterschiede innerhalb, max. zwischen Gruppen)</li></ul>
+    <p>Beispiel-Haupttypen (Herzberg &amp; Roth, 2006): <strong>Resilient, Überkontrolliert, Unterkontrolliert</strong>.</p>
+    <div class="box def"><span class="lbl">Temperament</span><em>Form</em> des Verhaltens (wie verhält sich jemand?). „Drei A der Persönlichkeit“: <strong>Affekt, Aktivierung, Aufmerksamkeit</strong>. Keine gute Definition vorhanden. Eysenck: Neurotizismus sagt neg. Affekt voraus, Extraversion pos. Affekt/geselliges Verhalten.</div>
+  </div>
+</section>
+
+<section class="topic" id="ct-p1">
+  <h2><span class="num">▸</span> Case-Train: Persönlichkeit I</h2>
+
+  <div class="q" data-type="fill">
+    <div class="q-head"><span class="q-num">Frage 1</span><span class="q-type">Lücken · Definition</span></div>
+    <div class="q-body"><div class="scenario">„Im Unterschied zur Allgemeinen Psychologie, die sich mit den Gesetzmäßigkeiten des Verhaltens und Erlebens befasst, die mehr oder weniger allen Individuen gemeinsam sind und verallgemeinert werden können, gleichsam auf ein durchschnittliches, abstraktes Individuum zutreffen, befasst sich die Differentielle Psychologie mit den (1) zwischen (2) und (3) und mit individuellen (4) von den Gesetzmäßigkeiten der Allgemeinen Psychologie."</div>
+      Ergänzen Sie die Definition Differenzieller Psychologie.</div>
+    <div class="fill">
+      <div class="row"><span class="lab">(1)</span><input type="text" placeholder="…"></div>
+      <div class="row"><span class="lab">(2)</span><input type="text" placeholder="…"></div>
+      <div class="row"><span class="lab">(3)</span><input type="text" placeholder="…"></div>
+      <div class="row"><span class="lab">(4)</span><input type="text" placeholder="…"></div>
+    </div>
+    <div class="q-actions"><button class="reveal">Lösung aufdecken</button></div>
+    <div class="solution"><span class="sol-lbl">Lösung</span>
+      (1) <span class="ans">Unterschieden</span> · (2) <span class="ans">Individuen</span> · (3) <span class="ans">Gruppen</span> · (4) <span class="ans">Abweichungen</span>.</div>
+  </div>
+
+  <div class="q" data-type="open">
+    <div class="q-head"><span class="q-num">Frage 2</span><span class="q-type">offen · Objektivität</span></div>
+    <div class="q-body">Erklären Sie kurz in eigenen Worten das Gütekriterium Objektivität von quantitativer Forschung.</div>
+    <textarea placeholder="Deine Antwort …"></textarea>
+    <div class="q-actions"><button class="reveal">Musterlösung aufdecken</button></div>
+    <div class="solution"><span class="sol-lbl">Musterlösung</span>
+      Objektivität bedeutet, dass der Test <span class="ans">ausschließlich Merkmale der Testteilnehmenden misst</span> – die Ergebnisse sind also <span class="ans">unabhängig von situativen Einflüssen sowie von der Person, die den Test durchführt, auswertet oder interpretiert</span>. Unterarten: <em>Durchführungsobjektivität</em> (Test wird bei allen exakt gleich durchgeführt), <em>Auswertungsobjektivität</em> (zwei Auswertende kommen zu denselben Ergebnissen), <em>Interpretationsobjektivität</em> (zwei Gutachtende interpretieren die Werte gleich).</div>
+  </div>
+
+  <div class="q" data-type="open">
+    <div class="q-head"><span class="q-num">Frage 3</span><span class="q-type">offen · Reliabilität</span></div>
+    <div class="q-body">Erklären Sie kurz in eigenen Worten das Gütekriterium Reliabilität von quantitativer Forschung.</div>
+    <textarea placeholder="Deine Antwort …"></textarea>
+    <div class="q-actions"><button class="reveal">Musterlösung aufdecken</button></div>
+    <div class="solution"><span class="sol-lbl">Musterlösung</span>
+      Reliabilität = <span class="ans">Zuverlässigkeit der Messung</span>: Misst der Test das, was er misst, <em>zuverlässig</em>? Bei wiederholter Messung unter gleichen Bedingungen sollten (nahezu) dieselben Ergebnisse herauskommen – unabhängig davon, ob der Test inhaltlich das Richtige misst. Schätzmethoden: <em>Paralleltestreliabilität</em> (Korrelation zweier paralleler Tests), <em>Stabilität</em> (Korrelation wiederholter Anwendungen), <em>Konsistenz</em> (Cronbachs Alpha).</div>
+  </div>
+
+  <div class="q" data-type="open">
+    <div class="q-head"><span class="q-num">Frage 4</span><span class="q-type">offen · Validität</span></div>
+    <div class="q-body">Erklären Sie kurz in eigenen Worten das Gütekriterium Validität von quantitativer Forschung.</div>
+    <textarea placeholder="Deine Antwort …"></textarea>
+    <div class="q-actions"><button class="reveal">Musterlösung aufdecken</button></div>
+    <div class="solution"><span class="sol-lbl">Musterlösung</span>
+      Validität = <span class="ans">Gültigkeit</span>: Misst der Test tatsächlich das, was er <em>messen soll</em>? Ein Test kann zuverlässig (reliabel) sein und trotzdem das falsche Konstrukt erfassen. Arten: <em>Inhaltsvalidität</em>; <em>kriterienbezogene Validität</em> (Übereinstimmung mit Außenkriterium / Vorhersagevalidität); <em>Konstruktvalidität</em> (konvergent + diskriminant).</div>
+  </div>
+
+  <div class="q" data-type="tf">
+    <div class="q-head"><span class="q-num">Frage 5</span><span class="q-type">Einfachauswahl</span></div>
+    <div class="q-body"><div class="scenario">Wird in einem Versuch zur Messung der Körpergröße kein Maßband, Zollstock oder ähnliches, sondern zum Beispiel ein Thermometer benutzt, verletzt man damit die …</div></div>
+    <div class="q-opts">
+      <div class="opt tf" data-correct="false"><span class="mark"></span><div>Objektivität<div class="why">Falsch. Ein Thermometer kann durchaus objektiv (unabhängig von Durchführenden) eingesetzt werden – das Problem liegt woanders.</div></div></div>
+      <div class="opt tf" data-correct="false"><span class="mark"></span><div>Reliabilität<div class="why">Falsch. Das Thermometer misst sogar zuverlässig – nur eben zuverlässig das <em>Falsche</em> (Temperatur).</div></div></div>
+      <div class="opt tf" data-correct="true"><span class="mark"></span><div>Validität<div class="why">Richtig. Der Test misst nicht das, was er messen <strong>soll</strong> (Körpergröße), sondern etwas anderes → Validität verletzt. Klassisches Beispiel dafür, dass Reliabilität ohne Validität möglich ist.</div></div></div>
+    </div>
+    <div class="q-actions"><button class="reveal">Lösung aufdecken</button></div>
+    <div class="solution"><span class="sol-lbl">Lösung</span><span class="ans">Validität</span>.</div>
+  </div>
+
+  <div class="q" data-type="tf">
+    <div class="q-head"><span class="q-num">Frage 6</span><span class="q-type">Einfachauswahl</span></div>
+    <div class="q-body"><div class="scenario">Ein Klassenlehrer trägt seinen SchülerInnen auf, seinen Lehrstil zu bewerten. Jeder Schüler der Klasse wird dazu einzeln aufgerufen und soll öffentlich eine Einschätzung abgeben.</div>
+      Welches Gütekriterium wurde hier verletzt?</div>
+    <div class="q-opts">
+      <div class="opt tf" data-correct="true"><span class="mark"></span><div>Objektivität<div class="why">Richtig. Die Ergebnisse sind nicht unabhängig von <strong>situativen Einflüssen</strong> und der Person des Durchführenden: öffentliche Abgabe + anwesender Lehrer erzeugen sozialen Druck/soziale Erwünschtheit – gemessen wird nicht ausschließlich das Merkmal der Befragten (ihre echte Einschätzung), sondern die Situation.</div></div></div>
+      <div class="opt tf" data-correct="false"><span class="mark"></span><div>Reliabilität<div class="why">Falsch. Die Befragung wäre vermutlich sogar wiederholbar mit ähnlich (verzerrten) Ergebnissen – die Zuverlässigkeit ist nicht das Kernproblem.</div></div></div>
+      <div class="opt tf" data-correct="false"><span class="mark"></span><div>Validität<div class="why">Falsch (im Sinne der Vorlesung). Die verzerrte Messung entsteht hier direkt durch die Durchführungs<em>situation</em> – das ist die Definition der (verletzten) Objektivität, aus der dann Folgeprobleme entstehen.</div></div></div>
+    </div>
+    <div class="q-actions"><button class="reveal">Lösung aufdecken</button></div>
+    <div class="solution"><span class="sol-lbl">Lösung</span><span class="ans">Objektivität</span> (konkret: Durchführungsobjektivität – Ergebnisse nicht unabhängig von der Situation).</div>
+  </div>
+
+  <div class="q" data-type="fill">
+    <div class="q-head"><span class="q-num">Frage 7</span><span class="q-type">Kurzantwort</span></div>
+    <div class="q-body"><div class="scenario">Eine Gruppe von Studierenden führt eine Studie durch. Da viele Probanden teilnehmen möchten, werden mehrere Versuchsleiter ausgewählt. Da sich die Versuchsleiter nicht vorher abgesprochen haben, geben manche von ihnen Hilfestellungen bei den einzelnen Aufgaben, während andere diese verweigern.</div>
+      Welche spezielle Art der Objektivität wurde hier verletzt?</div>
+    <div class="fill"><div class="row"><input type="text" placeholder="…"></div></div>
+    <div class="q-actions"><button class="reveal">Lösung aufdecken</button></div>
+    <div class="solution"><span class="sol-lbl">Lösung</span>
+      <span class="ans">Durchführungsobjektivität</span> – der Test wird nicht in exakt gleicher Weise durchgeführt (unterschiedliche Hilfestellungen je Versuchsleiter).</div>
+  </div>
+
+  <div class="q" data-type="fill">
+    <div class="q-head"><span class="q-num">Frage 8</span><span class="q-type">Kurzantwort</span></div>
+    <div class="q-body"><div class="scenario">Um die Reliabilität ihrer Studie zu erhöhen, lassen die Versuchsleiter die Probanden einen zweiten, vergleichbaren Test kurz nach dem ersten absolvieren. Im Anschluss wird eine Korrelation der Ergebnisse beider Tests berechnet.</div>
+      Welche spezielle Art der Reliabilität sollte auf diese Weise hergestellt werden?</div>
+    <div class="fill"><div class="row"><input type="text" placeholder="…"></div></div>
+    <div class="q-actions"><button class="reveal">Lösung aufdecken</button></div>
+    <div class="solution"><span class="sol-lbl">Lösung</span>
+      <span class="ans">Paralleltestreliabilität</span> – Korrelation zweier nominell paralleler (vergleichbarer) Tests. Abgrenzung: <em>Stabilität</em> wäre die Wiederholung <em>desselben</em> Tests (Retest); <em>Cronbachs Alpha</em> die interne Konsistenz.</div>
+  </div>
+
+  <div class="q" data-type="multi">
+    <div class="q-head"><span class="q-num">Frage 9</span><span class="q-type">Mehrfachauswahl · Faktorenanalyse</span></div>
+    <div class="q-body">Welche Aussagen zum Verfahren der Faktorenanalyse sind korrekt?</div>
+    <div class="q-opts">
+      <div class="opt" data-correct="true"><span class="mark"></span><div>Die Faktorenanalyse hilft, grundlegende Variablen zur Erklärung und Beschreibung zu identifizieren.<div class="why">Richtig. Sie identifiziert aus vielen korrelierten Variablen die grundlegenden Beschreibungs- und Erklärungsvariablen (Faktoren).</div></div></div>
+      <div class="opt" data-correct="false"><span class="mark"></span><div>Variablen eines Faktors weisen eine hohe Korrelation mit Variablen anderer Faktoren auf, aber eine niedrige Korrelation untereinander.<div class="why">Falsch – genau umgekehrt: <strong>hohe</strong> Korrelation <em>innerhalb</em> der Gruppe, <strong>niedrige/keine</strong> <em>zwischen</em> den Gruppen.</div></div></div>
+      <div class="opt" data-correct="false"><span class="mark"></span><div>Der Name und die inhaltliche Interpretation der Faktoren ist durch das Verfahren festgelegt.<div class="why">Falsch. Die inhaltliche Bedeutung wird von den Forschenden aus der Bedeutung der zugehörigen Variablen/Indikatoren <em>abgeleitet</em> – das Verfahren liefert nur die statistische Gruppierung.</div></div></div>
+      <div class="opt" data-correct="true"><span class="mark"></span><div>Die Faktorenanalyse ist ein datenreduzierendes Verfahren, d. h. es werden weniger Faktoren extrahiert als Variablen untersucht wurden.<div class="why">Richtig – wörtlich so auf der Folie.</div></div></div>
+    </div>
+    <div class="q-actions"><button class="reveal">Lösung aufdecken</button></div>
+    <div class="solution"><span class="sol-lbl">Lösung</span>Korrekt: <span class="ans">Aussage 1 und 4</span>.</div>
+  </div>
+
+  <div class="q" data-type="fill">
+    <div class="q-head"><span class="q-num">Frage 10</span><span class="q-type">Aufzählung · Big Five</span></div>
+    <div class="q-body">Nennen Sie die fünf Persönlichkeitsfaktoren, die auch als die Big Five bekannt sind.</div>
+    <div class="fill">
+      <div class="row"><span class="lab">1</span><input type="text" placeholder="…"></div>
+      <div class="row"><span class="lab">2</span><input type="text" placeholder="…"></div>
+      <div class="row"><span class="lab">3</span><input type="text" placeholder="…"></div>
+      <div class="row"><span class="lab">4</span><input type="text" placeholder="…"></div>
+      <div class="row"><span class="lab">5</span><input type="text" placeholder="…"></div>
+    </div>
+    <div class="q-actions"><button class="reveal">Lösung aufdecken</button></div>
+    <div class="solution"><span class="sol-lbl">Lösung</span>
+      <span class="ans">Extraversion</span> (vs. Introversion) · <span class="ans">Neurotizismus</span> (emotionale Instabilität) · <span class="ans">Verträglichkeit</span> · <span class="ans">Gewissenhaftigkeit</span> · <span class="ans">Offenheit</span> (Kultur/Intellekt).</div>
+  </div>
+
+  <div class="q" data-type="open">
+    <div class="q-head"><span class="q-num">Frage 11</span><span class="q-type">offen</span></div>
+    <div class="q-body">Beschreiben Sie drei der fünf gerade genannten Big-5-Persönlichkeitsfaktoren kurz.</div>
+    <textarea placeholder="Deine Antwort …"></textarea>
+    <div class="q-actions"><button class="reveal">Musterlösung aufdecken</button></div>
+    <div class="solution"><span class="sol-lbl">Musterlösung (3 genügen; je schwach → stark)</span>
+      <ol>
+        <li><span class="ans">Extraversion:</span> zurückhaltend/reserviert → gesellig, humorvoll, lebhaft, temperamentvoll.</li>
+        <li><span class="ans">Neurotizismus:</span> selbstsicher/ruhig → nervös, ängstlich, verletzbar, launenhaft.</li>
+        <li><span class="ans">Verträglichkeit:</span> wettbewerbsorientiert/antagonistisch → warmherzig, altruistisch, mitfühlend, gutmütig.</li>
+        <li><span class="ans">Gewissenhaftigkeit:</span> unbekümmert/nachlässig → zuverlässig, fleißig, pflichtbewusst, ordentlich.</li>
+        <li><span class="ans">Offenheit:</span> konservativ/vorsichtig → wissbegierig, einfallsreich, interessiert.</li>
+      </ol></div>
+  </div>
+
+  <div class="q" data-type="multi">
+    <div class="q-head"><span class="q-num">Frage 12</span><span class="q-type">Mehrfachauswahl</span></div>
+    <div class="q-body">Welche der folgenden Aussagen sind korrekt?</div>
+    <div class="q-opts">
+      <div class="opt" data-correct="false"><span class="mark"></span><div>Ein stark ausgeprägter Neurotizismus ist ein Indikator für höheren beruflichen Erfolg.<div class="why">Falsch. Höherer beruflicher Erfolg (Verkauf, Gehalt, Beförderungen) hängt mit <strong>Extraversion</strong> zusammen; Neurotizismus ist mit Anfälligkeit für Persönlichkeitsstörungen assoziiert.</div></div></div>
+      <div class="opt" data-correct="true"><span class="mark"></span><div>Ein hohes Maß an Verträglichkeit kann die Gefahr einer koronaren Herzerkrankung eindämmen.<div class="why">Richtig. Verträglichkeit → weniger koronare Herzerkrankungen (Graziano &amp; Eisenberg 1997).</div></div></div>
+      <div class="opt" data-correct="false"><span class="mark"></span><div>Eine ausgeprägte Introversion deutet auf eine hohe Geselligkeit hin.<div class="why">Falsch. Geselligkeit ist Kennzeichen hoher <strong>Extra</strong>version; Introversion = zurückhaltend, reserviert.</div></div></div>
+      <div class="opt" data-correct="true"><span class="mark"></span><div>Um die Ausprägung der Big Five festzustellen, kann man z. B. den NEO-PI und den NEO-FFI nutzen.<div class="why">Richtig. NEO-PI(-R): 240 Items inkl. Facetten; NEO-FFI: Kurzform mit 60 Items ohne Facetten.</div></div></div>
+    </div>
+    <div class="q-actions"><button class="reveal">Lösung aufdecken</button></div>
+    <div class="solution"><span class="sol-lbl">Lösung</span>Korrekt: <span class="ans">Aussage 2 und 4</span>.</div>
+  </div>
+
+  <div class="q" data-type="fill">
+    <div class="q-head"><span class="q-num">Frage 13</span><span class="q-type">Aufzählung</span></div>
+    <div class="q-body">Nennen Sie die „Drei A der Persönlichkeit", auf die sich das Konzept Temperament bezieht!</div>
+    <div class="fill">
+      <div class="row"><span class="lab">1</span><input type="text" placeholder="…"></div>
+      <div class="row"><span class="lab">2</span><input type="text" placeholder="…"></div>
+      <div class="row"><span class="lab">3</span><input type="text" placeholder="…"></div>
+    </div>
+    <div class="q-actions"><button class="reveal">Lösung aufdecken</button></div>
+    <div class="solution"><span class="sol-lbl">Lösung</span>
+      <span class="ans">Affekt</span> · <span class="ans">Aktivierung</span> · <span class="ans">Aufmerksamkeit</span>.</div>
+  </div>
+</section>
+
+<section class="topic" id="t4">
+  <h2><span class="num">05</span> Persönlichkeit II – Fähigkeit</h2>
+  <p class="lead">Intelligenz, Kreativität, soziale &amp; emotionale Kompetenz.</p>
+
+  <div class="card">
+    <h3>Fähigkeit vs. Begabung</h3>
+    <div class="box def"><span class="lbl">Abgrenzung</span><strong>Begabung</strong> ist angeboren und durch Lernen unveränderlich. Kette: <span class="mono">Fähigkeit → Leistung → Ergebnis</span>, moderiert durch Anstrengung (Belohnung, Instruktion, Testwiederholung).</div>
+  </div>
+
+  <div class="card">
+    <h3>Intelligenz</h3>
+    <p>Zirkuläre Alltagsdefinition (Boring 1923): „Intelligenz ist, was Intelligenztests messen.“ Fachlich: allgemeine geistige Fähigkeit zu schlussfolgern, planen, Probleme lösen, abstrakt denken, schnell/aus Erfahrung lernen (Gottfredson 1997).</p>
+    <h4>Geschichte</h4>
+    <ul>
+      <li>Galton (1884): Sinnesleistung ↔ Noten → kein Erfolg.</li>
+      <li>Binet &amp; Henri (1895): Aufgaben versch. Fähigkeiten; Intelligenz als Quotient Leistung/Lebensalter → <strong>IQ</strong> (Stern 1912).</li>
+      <li>Wechsler (1939): IQ als <strong>Verteilungseigenschaft</strong> (Rohwert relativ zu M &amp; SD der Normstichprobe).</li>
+      <li>Normstichprobe muss <strong>repräsentativ</strong> und <strong>aktuell</strong> sein → <span class="term">Flynn-Effekt</span> (säkularer Trend).</li>
+    </ul>
+    <h4>Modelle</h4>
+    <div class="tbl"><table>
+      <thead><tr><th>Modell</th><th>Kernaussage</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Zweifaktorentheorie</strong> (Spearman 1904)</td><td>kognitive Tests korrelieren positiv → gemeinsamer <strong>g-Faktor</strong></td></tr>
+        <tr><td><strong>Mehrfaktorenmodell</strong> (Thurstone 1938)</td><td>mehrere Primärfaktoren (verbal, räumlich, Gedächtnis, Rechnen …); aber Untertests korrelieren (~.3) → auch hier g</td></tr>
+        <tr><td><strong>Fluide vs. kristalline Intelligenz</strong> (Cattell 1957)</td><td><em>fluide</em> = angeboren, lernunabhängig, Anpassung an Neues; <em>kristallin</em> = bildungs-/erfahrungsabhängig (Wortschatz)</td></tr>
+      </tbody>
+    </table></div>
+    <h4>HAWIE / WAIS</h4>
+    <ul>
+      <li>Meistbenutzter Test; dt. Version des Wechsler Adult Intelligence Scale; 11–15 Untertests.</li>
+      <li>4 Subskalen: Sprachverständnis, wahrnehmungsgeb. logisches Denken, Arbeitsgedächtnis, Verarbeitungsgeschwindigkeit.</li>
+      <li>Beispiel-Untertests: Wortschatz/Allgemeinwissen (verbal → eher kulturabhängig), <strong>Mosaik-Test</strong>, Bilderganzen, Zahlen-Symbol-Test (nonverbal → gelten als <em>kulturell fairer</em>, weil weniger sprach-/bildungsabhängig).</li>
+      <li>Standardisierter Dialog, 90–115 min; keine Gruppentestung; Vorteil: Verhaltensbeobachtung, Abbruchkriterien.</li>
+      <li>Korrelate: IQ–Abi r ≈ .3; IQ–Bildungsniveau r ≈ .7.</li>
+    </ul>
+    <div class="box warn"><span class="lbl">Kritik (Stern &amp; Neubauer 2016)</span>Artifizielles Material; setzt teils institutionelles Wissen voraus; eingeschränkter Geltungsbereich. Ursache: nicht „nature <em>versus</em> nurture“, sondern <strong>„nature <em>via</em> nurture“</strong>.</div>
+  </div>
+
+  <div class="card">
+    <h3>Kreativität</h3>
+    <ul>
+      <li>Guilford (1950): <span class="term">konvergentes Denken</span> (ein klar definiertes Problem, eine Lösung – IQ-Tests) vs. <span class="term">divergentes Denken</span> (ungenaue Problemstellung, mehrere Lösungen).</li>
+    </ul>
+    <div class="box def"><span class="lbl">Definition (Sternberg &amp; Lubart 1999)</span>Kreativität = die Fähigkeit, etwas zu erschaffen, das zugleich <strong>neuartig</strong> (originell) und <strong>angemessen</strong> (nützlich/adaptiv) ist.</div>
+    <p>Testkriterien: Sensitivität für Probleme, Flüssigkeit, Originalität, Flexibilität des Denkens.</p>
+    <p><strong>Remote Associates Test</strong> (Mednick 1962): viertes Wort finden, das zu drei entfernt assoziierten Wörtern passt. Kritik: kulturabhängig; nicht sauber von konvergentem Denken zu trennen.</p>
+  </div>
+
+  <div class="card">
+    <h3>Soziale &amp; emotionale Kompetenz</h3>
+    <div class="two">
+      <div><h4>Soziale Kompetenz</h4>
+        <ul><li><strong>Durchsetzungsfähigkeit</strong> + <strong>Beziehungsfähigkeit</strong></li><li>soziale <em>Sensitivität</em> (andere verstehen) vs. soziale <em>Handlungskompetenz</em></li><li>Sensitivität ist <strong>notwendig, aber nicht hinreichend</strong></li></ul></div>
+      <div><h4>Emotionale Kompetenz</h4>
+        <ul><li>4 Bereiche: Wahrnehmen, Denken fördern, Verstehen/Analysieren, Regulieren</li><li>Asendorpf (2007): „emotionale Intelligenz“ als Konstrukt fraglich (Skalen korrelieren schlecht untereinander, teils stark mit Big Five)</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="topic" id="ct-p2">
+  <h2><span class="num">▸</span> Case-Train: Persönlichkeit II (Fähigkeit)</h2>
+
+  <div class="q" data-type="fill">
+    <div class="q-head"><span class="q-num">Frage 1</span><span class="q-type">Aufzählung</span></div>
+    <div class="q-body">Das Ergebnis eines IQ-Tests hängt von der Leistung des Teilnehmers ab. Leistung wiederum hängt von zwei weiteren Faktoren ab. Nennen Sie diese!</div>
+    <div class="fill">
+      <div class="row"><span class="lab">1</span><input type="text" placeholder="…"></div>
+      <div class="row"><span class="lab">2</span><input type="text" placeholder="…"></div>
+    </div>
+    <div class="q-actions"><button class="reveal">Lösung aufdecken</button></div>
+    <div class="solution"><span class="sol-lbl">Lösung</span>
+      <span class="ans">Fähigkeit</span> und <span class="ans">Anstrengung</span> (beeinflussbar z. B. durch Belohnung, Instruktion, Testwiederholung). Kette: Fähigkeit → Leistung → Ergebnis.</div>
+  </div>
+
+  <div class="q" data-type="fill">
+    <div class="q-head"><span class="q-num">Frage 2</span><span class="q-type">Lücken · Intelligenzgeschichte</span></div>
+    <div class="q-body"><div class="scenario">1904 stellte Charles Spearman fest, dass die Leistungen in diversen kognitiven Tests positiv miteinander korrelierten. Er nahm an, dass allen kognitiven Leistungen ein gemeinsamer Faktor zugrunde läge und entwickelte daraus die (1). Eine Erweiterung dieser Theorie bildet die (2) von Thurstone. 1939 entwickelte David Wechsler die bis heute gängige Definition, in der er Intelligenz als (3) beschreibt. Entgegen dieser Theorie erarbeitete Raymond Cattell 1957 ein Konzept, indem er Intelligenz in (4) Intelligenz, also die angeborene Fähigkeit, sich neuen Situationen anzupassen, und (5) Intelligenz, also die erfahrungsabhängige Anhäufung von Lernerfahrung, einteilte.</div>
+      Füllen Sie den Lückentext.</div>
+    <div class="fill">
+      <div class="row"><span class="lab">(1)</span><input type="text" placeholder="…"></div>
+      <div class="row"><span class="lab">(2)</span><input type="text" placeholder="…"></div>
+      <div class="row"><span class="lab">(3)</span><input type="text" placeholder="…"></div>
+      <div class="row"><span class="lab">(4)</span><input type="text" placeholder="…"></div>
+      <div class="row"><span class="lab">(5)</span><input type="text" placeholder="…"></div>
+    </div>
+    <div class="q-actions"><button class="reveal">Lösung aufdecken</button></div>
+    <div class="solution"><span class="sol-lbl">Lösung</span>
+      (1) <span class="ans">Zweifaktorentheorie (der Intelligenz)</span> · (2) <span class="ans">Mehrfaktorentheorie / das Mehrfaktorenmodell</span> · (3) <span class="ans">Verteilungseigenschaft von Intelligenzwerten</span> (Rohwert relativ zu M &amp; SD der Normstichprobe) · (4) <span class="ans">fluide</span> · (5) <span class="ans">kristalline</span>.</div>
+  </div>
+
+  <div class="q" data-type="multi">
+    <div class="q-head"><span class="q-num">Frage 3</span><span class="q-type">Mehrfachauswahl · IQ-Tests</span></div>
+    <div class="q-body">Welche der folgenden Aussagen treffen auf IQ-Tests zu?</div>
+    <div class="q-opts">
+      <div class="opt" data-correct="false"><span class="mark"></span><div>Normstichproben sind für die Bestimmung eines individuellen IQ-Werts nicht notwendig.<div class="why">Falsch. Der IQ ist seit Wechsler eine <strong>Verteilungseigenschaft</strong>: Der Rohwert wird an M und SD einer (repräsentativen, aktuellen) Normstichprobe relativiert – ohne sie kein IQ-Wert.</div></div></div>
+      <div class="opt" data-correct="false"><span class="mark"></span><div>Intelligenz ist gut definiert.<div class="why">Falsch. Zwei Dutzend Theoretiker gaben zwei Dutzend verschiedene Definitionen (Neisser et al.); Boring spöttisch: „Intelligenz ist, was Intelligenztests messen."</div></div></div>
+      <div class="opt" data-correct="true"><span class="mark"></span><div>Bei allen IQ-Modellen scheint es einen gemeinsamen Faktor („g") zu geben.<div class="why">Richtig. Spearman postuliert g direkt; selbst bei Thurstones Primärfaktoren korrelieren die Untertests (r ≈ .3) → auch dort zeigt sich ein g-Faktor.</div></div></div>
+      <div class="opt" data-correct="false"><span class="mark"></span><div>Merkfähigkeit ist ein Beispiel für „kristalline Intelligenz".<div class="why">Falsch. Merkfähigkeit, Induktion und räumliches Denken testen die <strong>fluide</strong> Intelligenz; kristalline Intelligenz wird über Wortschatztests erfasst.</div></div></div>
+      <div class="opt" data-correct="true"><span class="mark"></span><div>Ein Mosaiktest (Teil von HAWIE) ist ein „kulturell fairer" Test.<div class="why">Richtig. Der Mosaik-Test ist <strong>nonverbal</strong> – und nonverbale Aufgaben gelten als „kulturell fairer", weil sie nicht von Sprache/Bildungswissen abhängen.</div></div></div>
+    </div>
+    <div class="q-actions"><button class="reveal">Lösung aufdecken</button></div>
+    <div class="solution"><span class="sol-lbl">Lösung</span>Korrekt: <span class="ans">Aussage 3 und 5</span>.</div>
+  </div>
+
+  <div class="q" data-type="open">
+    <div class="q-head"><span class="q-num">Frage 4</span><span class="q-type">offen</span></div>
+    <div class="q-body">Was bedeutet „kulturell fairer" im Kontext von IQ-Tests? Geben Sie jeweils ein Beispiel für eine kulturell faire Aufgabe und eine unfaire Aufgabe!</div>
+    <textarea placeholder="Deine Antwort …"></textarea>
+    <div class="q-actions"><button class="reveal">Musterlösung aufdecken</button></div>
+    <div class="solution"><span class="sol-lbl">Musterlösung</span>
+      „Kulturell fairer" heißt: Die Testleistung hängt möglichst wenig von <span class="ans">Sprache, Bildung und kulturspezifischem Wissen</span> ab – Menschen aus verschiedenen Kulturen/Bildungshintergründen haben vergleichbare Chancen. Das gilt v. a. für <span class="ans">nonverbale</span> Aufgaben.<br>
+      <strong>Fair:</strong> Mosaik-Test (Muster mit Würfeln nachlegen) oder Matrizenaufgaben (z. B. Raven APM).<br>
+      <strong>Unfair:</strong> Wortschatztest bzw. verbale Aufgaben, die Sprachkenntnis und den Besuch institutioneller Lerngelegenheiten voraussetzen.</div>
+  </div>
+
+  <div class="q" data-type="fill">
+    <div class="q-head"><span class="q-num">Frage 5</span><span class="q-type">Aufzählung · mind. 4</span></div>
+    <div class="q-body">Nennen Sie mindestens 4 Bereiche, in denen Intelligenztests heutzutage zum Einsatz kommen.</div>
+    <div class="fill">
+      <div class="row"><span class="lab">1</span><input type="text" placeholder="…"></div>
+      <div class="row"><span class="lab">2</span><input type="text" placeholder="…"></div>
+      <div class="row"><span class="lab">3</span><input type="text" placeholder="…"></div>
+      <div class="row"><span class="lab">4</span><input type="text" placeholder="…"></div>
+    </div>
+    <div class="q-actions"><button class="reveal">Lösung aufdecken</button></div>
+    <div class="solution"><span class="sol-lbl">Lösung (4 genügen)</span>
+      <span class="ans">Schulpsychologie</span> (Schulreife, Verhaltensauffälligkeiten) · <span class="ans">Berufsberatung</span> (Agentur für Arbeit, BIZ) · <span class="ans">Verkehrspsychologie</span> (Eignung Straßenverkehr) · <span class="ans">Klinische Psychologie / Neuropsychologie / Rehabilitation</span> · <span class="ans">Eignungsdiagnostik</span> (Personalauswahl &amp; -entwicklung).</div>
+  </div>
+
+  <div class="q" data-type="multi">
+    <div class="q-head"><span class="q-num">Frage 6</span><span class="q-type">Mehrfachauswahl · divergent vs. konvergent</span></div>
+    <div class="q-body">Kreuzen Sie alle Situationen an, in denen eher divergentes (im Kontrast zu konvergentem) Denken angewendet wird!</div>
+    <div class="q-opts">
+      <div class="opt" data-correct="false"><span class="mark"></span><div>Eine Multiplikation von zwei Zahlen im Kopf ausführen<div class="why">Konvergent: klar definiertes Problem, genau eine richtige Lösung.</div></div></div>
+      <div class="opt" data-correct="true"><span class="mark"></span><div>In einer Woche so viele Bleistifte in seinen Besitz bringen, wie man kann<div class="why">Divergent: offene Problemstellung, viele mögliche (kreative) Lösungswege.</div></div></div>
+      <div class="opt" data-correct="false"><span class="mark"></span><div>Ein Sudoku lösen<div class="why">Konvergent: eindeutig definierte Regeln, genau eine Lösung.</div></div></div>
+      <div class="opt" data-correct="true"><span class="mark"></span><div>Antwortmöglichkeiten für eine Casetrain-Aufgabe generieren<div class="why">Divergent: viele verschiedene brauchbare Ideen sollen erzeugt werden.</div></div></div>
+      <div class="opt" data-correct="false"><span class="mark"></span><div>Die Definition von Kreativität nach Sternberg &amp; Lubart (1999) aus dem Gedächtnis aufschreiben<div class="why">Konvergent: reiner Abruf, eine korrekte Antwort.</div></div></div>
+      <div class="opt" data-correct="true"><span class="mark"></span><div>Ideen für Prototypen einer neuen App entwickeln<div class="why">Divergent: ungenaue Problemstellung, viele mögliche Lösungen – klassisches Brainstorming.</div></div></div>
+      <div class="opt" data-correct="true"><span class="mark"></span><div>Beim Tabu-Spielen einen Begriff umschreiben, ohne das Wort zu nennen<div class="why">Divergent: es müssen flexibel viele alternative Umschreibungen generiert werden.</div></div></div>
+      <div class="opt" data-correct="false"><span class="mark"></span><div>Eine Multiple-Choice-Aufgabe beantworten<div class="why">Konvergent: aus vorgegebenen Optionen die richtige(n) identifizieren.</div></div></div>
+      <div class="opt" data-correct="false"><span class="mark"></span><div>Einen Zeitplan für die Vorbereitung auf eine Klausur erstellen<div class="why">Eher konvergent: definiertes Ziel mit klaren Randbedingungen (Termine, Stoffumfang), strukturierendes Vorgehen statt Ideengenerierung. <em>(Grenzfall – die Kernlogik: divergent = viele neuartige Ideen erzeugen; das ist hier nicht der Fokus.)</em></div></div></div>
+    </div>
+    <div class="q-actions"><button class="reveal">Lösung aufdecken</button></div>
+    <div class="solution"><span class="sol-lbl">Lösung</span>Divergent: <span class="ans">Bleistifte beschaffen · Antwortmöglichkeiten generieren · App-Ideen entwickeln · Tabu-Umschreibung</span>. Merkregel: divergent = ungenaue Problemstellung, <em>mehrere</em> Lösungen (Guilford 1950); konvergent = gut definiertes Problem, <em>eine</em> Lösung (IQ-Tests).</div>
+  </div>
+
+  <div class="q" data-type="open">
+    <div class="q-head"><span class="q-num">Frage 7</span><span class="q-type">offen · Definition</span></div>
+    <div class="q-body">Wie ist Kreativität (Sternberg &amp; Lubart, 1999) definiert?</div>
+    <textarea placeholder="Deine Antwort …"></textarea>
+    <div class="q-actions"><button class="reveal">Musterlösung aufdecken</button></div>
+    <div class="solution"><span class="sol-lbl">Musterlösung</span>
+      „Kreativität ist die Fähigkeit, etwas zu erschaffen, das gleichsam <span class="ans">neuartig</span> (originell, unerwartet) <strong>und</strong> <span class="ans">angemessen</span> (nützlich, adaptiv bezüglich gegebener Randbedingungen) ist." – Beide Kriterien müssen erfüllt sein.</div>
+  </div>
+
+  <div class="q" data-type="fill">
+    <div class="q-head"><span class="q-num">Frage 8</span><span class="q-type">Lücken · Kreativitätstests</span></div>
+    <div class="q-body">Ergänzen Sie die fehlenden Begriffe zu den Kriterien, die in Kreativitätstests erfasst werden.</div>
+    <div class="fill">
+      <div class="row"><span class="lab">1</span><input type="text" placeholder="…"><span class="suffix">gegenüber Problemen</span></div>
+      <div class="row"><span class="lab">2</span><input type="text" placeholder="…"><span class="suffix">des Denkens</span></div>
+      <div class="row"><span class="lab">3</span><input type="text" placeholder="…"><span class="suffix">des Denkens</span></div>
+      <div class="row"><span class="lab">4</span><input type="text" placeholder="…"><span class="suffix">des Denkens</span></div>
+    </div>
+    <div class="q-actions"><button class="reveal">Lösung aufdecken</button></div>
+    <div class="solution"><span class="sol-lbl">Lösung</span>
+      <span class="ans">Sensitivität</span> gegenüber Problemen · <span class="ans">Flüssigkeit</span> des Denkens · <span class="ans">Originalität</span> des Denkens · <span class="ans">Flexibilität</span> des Denkens.</div>
+  </div>
+
+  <div class="q" data-type="fill">
+    <div class="q-head"><span class="q-num">Frage 9</span><span class="q-type">Kurzantwort</span></div>
+    <div class="q-body">Mit welchem in der Vorlesung besprochenen Test kann die Ausprägung der Kreativität gemessen werden?</div>
+    <div class="fill"><div class="row"><input type="text" placeholder="…"></div></div>
+    <div class="q-actions"><button class="reveal">Lösung aufdecken</button></div>
+    <div class="solution"><span class="sol-lbl">Lösung</span>
+      <span class="ans">Remote Associates Test (RAT)</span>, Mednick 1962 – viertes Wort finden, das zu drei entfernt assoziierten Wörtern passt (z. B. zerbrochen–klar–Auge → <em>Glas</em>).</div>
+  </div>
+
+  <div class="q" data-type="fill">
+    <div class="q-head"><span class="q-num">Frage 10</span><span class="q-type">Aufzählung</span></div>
+    <div class="q-body">Nennen Sie die zwei Bestandteile sozialer Kompetenz.</div>
+    <div class="fill">
+      <div class="row"><span class="lab">1</span><input type="text" placeholder="…"></div>
+      <div class="row"><span class="lab">2</span><input type="text" placeholder="…"></div>
+    </div>
+    <div class="q-actions"><button class="reveal">Lösung aufdecken</button></div>
+    <div class="solution"><span class="sol-lbl">Lösung</span>
+      <span class="ans">Durchsetzungsfähigkeit</span> (eigene Interessen gegenüber anderen wahren) und <span class="ans">Beziehungsfähigkeit</span> (positive Beziehungen eingehen und aufrechterhalten).</div>
+  </div>
+
+  <div class="q" data-type="multi">
+    <div class="q-head"><span class="q-num">Frage 11</span><span class="q-type">Mehrfachauswahl</span></div>
+    <div class="q-body">Welche Aussagen zur sozialen und emotionalen Kompetenz treffen zu? Kreuzen Sie an.</div>
+    <div class="q-opts">
+      <div class="opt" data-correct="true"><span class="mark"></span><div>Die Wahrnehmung von Emotionen bei anderen ist Teil der emotionalen Kompetenz.<div class="why">Richtig – erster der 4 Fähigkeitsbereiche: Wahrnehmung von Emotionen bei sich <em>und anderen</em>.</div></div></div>
+      <div class="opt" data-correct="false"><span class="mark"></span><div>Soziale Sensitivität wird in Tests zur emotionalen Kompetenz gemessen.<div class="why">Falsch. Soziale Sensitivität (wie gut man andere versteht) gehört zur Testentwicklung der <strong>sozialen</strong> Kompetenz.</div></div></div>
+      <div class="opt" data-correct="true"><span class="mark"></span><div>Eine Person ohne soziale Sensitivität kann keine hohe soziale Kompetenz aufweisen.<div class="why">Richtig. Soziale Sensitivität ist eine <strong>notwendige</strong> (aber nicht hinreichende) Bedingung sozialer Kompetenz – ohne sie geht es nicht.</div></div></div>
+      <div class="opt" data-correct="true"><span class="mark"></span><div>Emotionsregulation ist Teil der emotionalen Kompetenz.<div class="why">Richtig – vierter Fähigkeitsbereich: Regulation von Emotionen.</div></div></div>
+      <div class="opt" data-correct="false"><span class="mark"></span><div>Soziale Kompetenz korreliert hoch mit dem Big-Five-Faktor Extraversion.<div class="why">Falsch. Laut Folie korreliert soziale Kompetenz mit <strong>Intellekt/Offenheit</strong> (Einfühlungsvermögen, Offenheit).</div></div></div>
+      <div class="opt" data-correct="false"><span class="mark"></span><div>Das Konstrukt der emotionalen Kompetenz ist gut erforscht.<div class="why">Falsch. Skalen korrelieren kaum untereinander, teils stark mit Big Five; Asendorpf (2007): emotionale Intelligenz scheint kein sinnvolles Konstrukt – weitere Forschung nötig.</div></div></div>
+    </div>
+    <div class="q-actions"><button class="reveal">Lösung aufdecken</button></div>
+    <div class="solution"><span class="sol-lbl">Lösung</span>Korrekt: <span class="ans">Aussage 1, 3 und 4</span>.</div>
+  </div>
+</section>
+
+<section class="topic" id="t5">
+  <h2><span class="num">06</span> Kultur</h2>
+  <p class="lead">Drei Forschungsrichtungen, kritische Interaktionssituationen, Kulturstandards, Hofstede-Dimensionen.</p>
+
+  <div class="card">
+    <h3>Drei Zugänge zu „Kultur“</h3>
+    <div class="tbl"><table>
+      <thead><tr><th>Richtung</th><th>Leitfrage / Fokus</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Kulturvergleichende Psychologie</strong></td><td>Haben psychische Prozesse universelle oder kulturspezifische Gültigkeit? → messen, vergleichen, Gesetzmäßigkeiten identifizieren (experimentell)</td></tr>
+        <tr><td><strong>Kulturpsychologie</strong></td><td>Verhalten als psychologisches Korrelat des kulturspezifischen <em>Orientierungssystems</em> <strong>verstehen</strong></td></tr>
+        <tr><td><strong>Interkulturelle Psychologie</strong></td><td>psychische Prozesse beim <strong>Aufeinandertreffen</strong> von Menschen verschiedener Kulturen</td></tr>
+      </tbody>
+    </table></div>
+    <div class="box def"><span class="lbl">Was ist Kultur?</span>Im Leben erworbene <strong>Normen, Regeln und Werte</strong>; ein weitgehend <strong>unbewusstes Orientierungssystem</strong>, das Handeln, Denken, Fühlen und Wahrnehmen beeinflusst – „das, was wir als normal und selbstverständlich erachten“. (Triandis: „Culture is like contact-lenses.“)</div>
+  </div>
+
+  <div class="card">
+    <h3>Kritische Interaktionssituationen (Critical Incident Technique, Flanagan)</h3>
+    <p>Situation zwischen Personen aus zwei Kulturen, die …</p>
+    <ul>
+      <li>für den Interaktionspartner <strong>verwirrend</strong> ist (positiv oder negativ),</li>
+      <li>leicht <strong>missinterpretiert</strong> wird, bei Kenntnis der fremden Kultur aber gut erklärbar wäre,</li>
+      <li><strong>typisch</strong> für die Interaktion beider Kulturen ist,</li>
+      <li>eine <strong>Alltagssituation</strong> darstellt.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Kulturstandards</h3>
+    <div class="box def"><span class="lbl">Definition</span>Zentrale Kennzeichen einer Kultur, die als <strong>Norm und Maßstab</strong> wirken; sie beschreiben <strong>Idealwert und Toleranzbereich</strong> für Denken, Handeln, Wahrnehmen, Fühlen. Verhalten außerhalb der Grenzen wird sanktioniert.</div>
+    <h4>Deutsche Kulturstandards (Schroll-Machl)</h4>
+    <ol class="list">
+      <li>Sachorientierung</li>
+      <li>Wertschätzung von Regeln und Strukturen</li>
+      <li>Internalisierte Kontrolle</li>
+      <li>Zeitplanung (Pünktlichkeit)</li>
+      <li>Trennung von Lebensbereichen (Beruf–Privat)</li>
+      <li>Distanzregulierung</li>
+      <li>Schwacher Kontext als Kommunikationsstil (wichtig ist <em>was</em> gesagt wird)</li>
+      <li>Individualismus</li>
+    </ol>
+    <div class="two">
+      <div class="box warn"><span class="lbl">Kritik</span>starke Vereinfachung; fördert evtl. Stereotype/Vorurteile; relativ zum eigenen Standard.</div>
+      <div class="box flag"><span class="lbl">Möglichkeiten</span>berücksichtigt situative Variablen; dynamisches Konstrukt; nutzbar für interkulturelle Trainings.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Kulturdimensionen (Hofstede)</h3>
+    <p>Basis: 116.000 IBM-Mitarbeitende (1967–73), 40 Länder; Faktorenanalyse → zunächst 4, später 6 Dimensionen.</p>
+    <ol class="list">
+      <li><strong>Machtdistanz</strong> – Akzeptanz ungleicher Machtverteilung</li>
+      <li><strong>Unsicherheitsvermeidung</strong> – Abneigung gegen unvorhergesehene Situationen</li>
+      <li><strong>Individualismus vs. Kollektivismus</strong> – Ich- vs. Wir-Gefühl</li>
+      <li><strong>Maskulinität vs. Femininität</strong> – traditionelle männliche Rolle vs. egalitäre Einstellung</li>
+      <li><strong>Lang- vs. kurzfristige Orientierung</strong> – Pragmatismus vs. Tradition/Verpflichtung</li>
+      <li><strong>Nachgiebigkeit vs. Beherrschung</strong> – Glück durch wahrgenommene Kontrolle</li>
+    </ol>
+    <div class="box warn"><span class="lbl">Kritik</span>quantitative Methode für qualitative Inhalte? Unterschiede innerhalb von Nationen? Dient der Orientierung, ist keine „Gebrauchsanleitung“; Stichprobenproblem (früher IBM, heute Studierende/Firmenmitarbeitende).</div>
+  </div>
+</section>
+
+<section class="topic" id="ct-kultur">
+  <h2><span class="num">▸</span> Case-Train: Kultur</h2>
+
+  <div class="q" data-type="tf">
+    <div class="q-head"><span class="q-num">Frage 1</span><span class="q-type">Einfachauswahl</span></div>
+    <div class="q-body">Ein interkultureller Psychologe würde sich mit welcher der folgenden Fragestellungen eher beschäftigen?</div>
+    <div class="q-opts">
+      <div class="opt tf" data-correct="false"><span class="mark"></span><div>Einfluss der Kultur auf das Verhalten der Angehörigen dieser Kultur<div class="why">Falsch – das ist <strong>Kulturpsychologie</strong>: Verhalten als Korrelat des kulturspezifischen Orientierungssystems <em>verstehen</em>.</div></div></div>
+      <div class="opt tf" data-correct="false"><span class="mark"></span><div>Unterschiede zwischen Kulturen in der Intelligenzentwicklung<div class="why">Falsch – das ist <strong>kulturvergleichende</strong> Psychologie: messen &amp; vergleichen, ob Prozesse universell sind (z. B. Intelligenzentwicklung nach Piaget).</div></div></div>
+      <div class="opt tf" data-correct="true"><span class="mark"></span><div>Bildung von Vorurteilen beim Aufeinandertreffen von Menschen aus verschiedenen Kulturen<div class="why">Richtig – die interkulturelle Psychologie analysiert psychische Prozesse beim <strong>Aufeinandertreffen</strong> von Menschen verschiedener Kulturen (Schwierigkeiten an der Schnittstelle Eigenes/Fremdes).</div></div></div>
+    </div>
+    <div class="q-actions"><button class="reveal">Lösung aufdecken</button></div>
+    <div class="solution"><span class="sol-lbl">Lösung</span><span class="ans">Aussage 3</span> – Schlüsselwort „Aufeinandertreffen" = interkulturell.</div>
+  </div>
+
+  <div class="q" data-type="open">
+    <div class="q-head"><span class="q-num">Frage 2</span><span class="q-type">offen</span></div>
+    <div class="q-body">Was untersucht die Kulturvergleichende Psychologie im Gegensatz zur Interkulturellen Psychologie? Beschreiben Sie beide Forschungsrichtungen knapp.</div>
+    <textarea placeholder="Deine Antwort …"></textarea>
+    <div class="q-actions"><button class="reveal">Musterlösung aufdecken</button></div>
+    <div class="solution"><span class="sol-lbl">Musterlösung</span>
+      <span class="ans">Kulturvergleichende Psychologie:</span> untersucht mit experimentellen Methoden, ob Gesetzmäßigkeiten psychischer Prozesse <strong>universelle oder kulturspezifische</strong> Gültigkeit haben – sie <em>misst und vergleicht</em> Ausprägungen in verschiedenen Kulturen (z. B. Leistungsmotivation, Intelligenz- und Moralentwicklung, Wahrnehmung).<br>
+      <span class="ans">Interkulturelle Psychologie:</span> analysiert psychische Prozesse beim <strong>Aufeinandertreffen</strong> von Menschen aus verschiedenen Kulturen – Bedingungen/Wirkungen der Begegnung, Schwierigkeiten an der Schnittstelle zwischen Eigenem und Fremdem sowie die Entwicklung geeigneter Problemlösungsmethoden.</div>
+  </div>
+
+  <div class="q" data-type="multi">
+    <div class="q-head"><span class="q-num">Frage 3</span><span class="q-type">Mehrfachauswahl · Kultur</span></div>
+    <div class="q-body">Welche Aussagen hinsichtlich Kultur treffen zu?</div>
+    <div class="q-opts">
+      <div class="opt" data-correct="true"><span class="mark"></span><div>definiert, was wir als normal erachten<div class="why">Richtig – Kultur ist „das, was wir als normal und selbstverständlich erachten".</div></div></div>
+      <div class="opt" data-correct="true"><span class="mark"></span><div>kann ein Konfliktpotential darstellen<div class="why">Richtig – beim Kontakt von Kulturen: erhöhtes Risiko für Missverständnisse, Konflikte und Reibungsverluste.</div></div></div>
+      <div class="opt" data-correct="false"><span class="mark"></span><div>dient als bewusstes Orientierungssystem<div class="why">Falsch – Kultur ist ein weitgehend <strong>unbewusstes</strong> Orientierungssystem (Triandis: „Culture is like contact-lenses" – man merkt sie selbst kaum).</div></div></div>
+      <div class="opt" data-correct="true"><span class="mark"></span><div>beeinflusst unsere Wahrnehmung<div class="why">Richtig – Kultur beeinflusst Handeln, Denken, Werten, Fühlen <strong>und Wahrnehmen</strong>.</div></div></div>
+    </div>
+    <div class="q-actions"><button class="reveal">Lösung aufdecken</button></div>
+    <div class="solution"><span class="sol-lbl">Lösung</span>Korrekt: <span class="ans">Aussage 1, 2 und 4</span>. Stolperfalle: „bewusst" – das Orientierungssystem ist gerade <em>un</em>bewusst.</div>
+  </div>
+
+  <div class="q" data-type="open">
+    <div class="q-head"><span class="q-num">Frage 4</span><span class="q-type">offen · Kritik</span></div>
+    <div class="q-body">Warum stehen Kulturstandards in der Kritik?</div>
+    <textarea placeholder="Deine Antwort …"></textarea>
+    <div class="q-actions"><button class="reveal">Musterlösung aufdecken</button></div>
+    <div class="solution"><span class="sol-lbl">Musterlösung</span>
+      <ol>
+        <li><span class="ans">Starke Vereinfachung der Wirklichkeit</span> – komplexe Kulturen werden auf wenige Merkmale reduziert.</li>
+        <li><span class="ans">Mögliche Förderung von Stereotypen und Vorurteilen.</span></li>
+        <li><span class="ans">Relativität:</span> Kulturstandards werden immer relativ zum eigenen Standard beschrieben – sie sind keine objektive Beschreibung der fremden Kultur.</li>
+      </ol></div>
+  </div>
+
+  <div class="q" data-type="fill">
+    <div class="q-head"><span class="q-num">Frage 5</span><span class="q-type">Kurzantwort</span></div>
+    <div class="q-body">Welches Konzept stellt eine Alternative zu Kulturstandards dar?</div>
+    <div class="fill"><div class="row"><input type="text" placeholder="…"></div></div>
+    <div class="q-actions"><button class="reveal">Lösung aufdecken</button></div>
+    <div class="solution"><span class="sol-lbl">Lösung</span>
+      Die <span class="ans">Kulturdimensionen</span> (nach Hofstede) – statt qualitativer Standards einer einzelnen Kultur werden Kulturen quantitativ auf gemeinsamen Dimensionen verglichen.</div>
+  </div>
+
+  <div class="q" data-type="fill">
+    <div class="q-head"><span class="q-num">Frage 6</span><span class="q-type">Aufzählung · 4 nennen</span></div>
+    <div class="q-body">Nennen Sie 4 Kulturdimensionen.</div>
+    <div class="fill">
+      <div class="row"><span class="lab">1</span><input type="text" placeholder="…"></div>
+      <div class="row"><span class="lab">2</span><input type="text" placeholder="…"></div>
+      <div class="row"><span class="lab">3</span><input type="text" placeholder="…"></div>
+      <div class="row"><span class="lab">4</span><input type="text" placeholder="…"></div>
+    </div>
+    <div class="q-actions"><button class="reveal">Lösung aufdecken</button></div>
+    <div class="solution"><span class="sol-lbl">Lösung (4 aus 6)</span>
+      <span class="ans">Machtdistanz</span> · <span class="ans">Unsicherheitsvermeidung</span> · <span class="ans">Individualismus vs. Kollektivismus</span> · <span class="ans">Maskulinität vs. Femininität</span> · (<span class="ans">Lang- vs. kurzfristige Orientierung</span> · <span class="ans">Nachgiebigkeit vs. Beherrschung</span>).</div>
+  </div>
+</section>
+
+<section class="topic" id="t6">
+  <h2><span class="num">07</span> Altern</h2>
+  <p class="lead">Methodische Probleme, Kognition im Alter, Alterstheorien, Arbeitsleistung, Alltag.</p>
+
+  <div class="card">
+    <h3>Methodische Probleme: Design &amp; Konfundierungen</h3>
+    <div class="tbl"><table>
+      <thead><tr><th>Effekt</th><th>Beispiel</th><th>Querschnitt</th><th>Längsschnitt</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Alter</strong></td><td>reduzierte sensor./kogn. Leistung, Erfahrung</td><td>✓</td><td>✓</td></tr>
+        <tr><td><strong>Messzeitpunkt</strong></td><td>Jahreszeit, selektiver Ausfall von Teilnehmenden</td><td>—</td><td>✓</td></tr>
+        <tr><td><strong>Kohorte</strong></td><td>Gesellschaftseinflüsse, Ausbildung, Gesundheitssystem</td><td>✓</td><td>—</td></tr>
+      </tbody>
+    </table></div>
+    <p>Merke: <strong>chronologisches Alter ≠ biologisches Alter</strong>; Variabilität der Leistung nimmt im Alter zu.</p>
+  </div>
+
+  <div class="card">
+    <h3>Sensorik, Reaktionszeit, Aufmerksamkeit, Gedächtnis</h3>
+    <div class="two">
+      <div><h4>Visuell</h4><ul><li>kleinere Pupille, Versteifung/Trübung der Linse</li><li>weniger Licht auf Retina (20 vs. 60 J. ~65 % weniger)</li><li>schlechtere Kontrast-/Nachtsicht, mehr Licht nötig; langsamere Akkommodation</li></ul></div>
+      <div><h4>Auditiv</h4><ul><li>Abbau Haarzellen/Hörnerv, versteifte Gehörknöchelchen</li><li>Problem v. a. bei <strong>hohen Frequenzen</strong> und Hintergrundlärm</li></ul></div>
+    </div>
+    <ul>
+      <li><strong>Reaktionszeit:</strong> generelle Verlangsamung (modalitätsunabhängig), stärker bei komplexen Wahlreaktionen; Ältere langsamer, aber <em>weniger Fehler</em>.</li>
+      <li><strong>Aufmerksamkeit:</strong> selektive &amp; geteilte Aufmerksamkeit verschlechtert; <strong>Vigilanz: kein</strong> altersbedingter Abbau.</li>
+      <li><strong>Langzeitgedächtnis:</strong> explizit/episodisch deutlich schlechter (stärker bei freiem Abruf); implizit/semantisch kaum betroffen.</li>
+      <li><strong>Arbeitsgedächtnis:</strong> einfache Aufgaben nicht betroffen, komplexe (zentrale Exekutive) schon.</li>
+    </ul>
+    <div class="box flag"><span class="lbl">Prüfungsfrage möglich (Probefrage 2!)</span>Typische w/f-Aussagen: „schlechteres Sehen, weil Retina weniger Licht erreicht“ (✓), „hohe Frequenzen schlechter“ (✓), „<strong>alle</strong> kognitiven Leistungen nehmen ab“ (<strong>✗</strong> – z. B. Vigilanz, implizites Gedächtnis nicht), „Reliabilität der AV immer ein Problem“.</div>
+  </div>
+
+  <div class="card">
+    <h3>Theorien des Alterns</h3>
+    <ul>
+      <li><span class="term">Frontallappen-Hypothese:</span> Verkleinerung/schlechtere Durchblutung des Frontallappens ab Ende 50 → <strong>Inhibitionsdefizit</strong> (Dempster 1992: Unfähigkeit, irrelevante Reize zu unterdrücken) → Probleme bei Suchaufgaben, Stroop, Arbeitsgedächtnis, geteilter Aufmerksamkeit.</li>
+      <li><span class="term">Verarbeitungsressourcen-Hypothese</span> (Salthouse 1988): Alter reduziert Ressourcen (Aufmerksamkeit, Arbeitsgedächtnis, Geschwindigkeit) → weniger Kontextnutzung, weniger Erinnerungsstrategien.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Alter &amp; Arbeitsleistung – „Kein Zusammenhang!“</h3>
+    <ul>
+      <li>Leistungsmaße &amp; Vorgesetztenurteile: meist nur sehr kleiner (teils positiver) Zusammenhang mit Alter.</li>
+      <li>Grund 1 – <strong>Erfahrung:</strong> wird „Erfahrung“ kontrolliert, verschwindet der Alterseffekt; wird „Alter“ kontrolliert, bleibt der Erfahrungseffekt. Kompensation durch Fachwissen, Strategien, Artefakte, bessere Aufgabenintegration, Vermeidung.</li>
+      <li>Grund 2 – <strong>Methodische Probleme II:</strong> die „alt-Alten“ fehlen, kleine Stichproben, Selektionseffekte, Reliabilität der Maße.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Alter &amp; Alltag – Beispiel Autofahren</h3>
+    <ul>
+      <li>Sicherer durch: weniger fahren; <strong>UFOV</strong> (useful field of view) trainieren – Simulatortraining hilft, Klassenzimmer-Training nicht.</li>
+      <li>Situation ändern (Linksabbiegen → Kreisverkehr); Technologie (Navigation &gt; Karte vor Fahrt &gt; Richtung ansagen), aber Vorsicht bei zu hoher Aufmerksamkeitslast.</li>
+      <li>Körperlich: langsamere (Faktor 1,5–2), weniger präzise Bewegungen, höhere Variabilität.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="topic" id="ct-altern">
+  <h2><span class="num">▸</span> Case-Train: Altern</h2>
+
+  <div class="q" data-type="open">
+    <div class="q-head"><span class="q-num">Frage 1</span><span class="q-type">offen · Konfundierung</span></div>
+    <div class="q-body"><div class="scenario">Ein Forscher möchte die kognitiven und motorischen Fähigkeiten sowie die politischen Einstellungen Angehöriger zweier verschiedener Berufsgruppen vergleichen. Als er die Tests und Umfragen auswertet, fällt ihm auf, dass sich in einer der untersuchten Gruppen besonders viele Menschen mit einem höheren Lebensalter als 60 Jahren befanden.</div>
+      Nennen und beschreiben Sie eine Konfundierung, die das Ergebnis aufgrund dieses Umstandes beeinflussen könnte.</div>
+    <textarea placeholder="Deine Antwort …"></textarea>
+    <div class="q-actions"><button class="reveal">Musterlösung aufdecken</button></div>
+    <div class="solution"><span class="sol-lbl">Musterlösung (eine genügt)</span>
+      <span class="ans">Alter</span> – die ältere Gruppe zeigt evtl. reduzierte sensorische/kognitive Leistung (z. B. langsamere Reaktionszeit, schwächeres Arbeitsgedächtnis) und ist zugleich erfahrener; Unterschiede zwischen den Berufsgruppen könnten also fälschlich dem Beruf statt dem Alter zugeschrieben werden.<br>
+      Alternativ <span class="ans">Kohorteneffekt</span> – die über 60-Jährigen sind in anderer Zeit sozialisiert/ausgebildet worden (Gesellschaftseinflüsse, Bildung, Gesundheitssystem); besonders die <em>politischen Einstellungen</em> spiegeln dann die Generation, nicht die Berufsgruppe wider.</div>
+  </div>
+
+  <div class="q" data-type="multi">
+    <div class="q-head"><span class="q-num">Frage 2</span><span class="q-type">Mehrfachauswahl · Altern</span></div>
+    <div class="q-body">Welche der folgenden Aussagen sind korrekt?</div>
+    <div class="q-opts">
+      <div class="opt" data-correct="true"><span class="mark"></span><div>Im Alter verschlechtert sich die Nachtsicht.<div class="why">Richtig. Weniger Licht erreicht die Retina, reduzierte Kontrastsensitivität → schlechtere Nachtsicht.</div></div></div>
+      <div class="opt" data-correct="true"><span class="mark"></span><div>Ältere Menschen können höhere Frequenzen schlechter wahrnehmen.<div class="why">Richtig. Abbau von Haarzellen/Hörnerv → besonders Probleme bei hohen Frequenzen und Hintergrundlärm.</div></div></div>
+      <div class="opt" data-correct="true"><span class="mark"></span><div>Bei Aufgaben, bei denen kontinuierliche Aufmerksamkeit vonnöten ist, nimmt die Leistung im Alter ab.<div class="why">Vorsicht – Grenzfall. „Kontinuierliche Aufmerksamkeit" klingt nach Vigilanz (dort <em>kein</em> Abbau). Gemeint ist hier aber die anhaltende/geteilte Aufmerksamkeitsleistung bei anspruchsvollen Aufgaben, die tatsächlich abnimmt. → im Sinne der Musterlösung korrekt. <strong>Sauber gegen die Folie prüfen.</strong></div></div></div>
+      <div class="opt" data-correct="false"><span class="mark"></span><div>Der Abruf von Informationen aus dem semantischen Gedächtnis ist im Alter stark beeinträchtigt.<div class="why">Falsch. Implizites/<strong>semantisches</strong> Gedächtnis zeigt geringe bis keine Alterseinbußen; stark betroffen ist das <em>explizite/episodische</em> Gedächtnis (v. a. freier Abruf).</div></div></div>
+      <div class="opt" data-correct="true"><span class="mark"></span><div>Reaktionszeiten sind bei älteren Menschen verlangsamt.<div class="why">Richtig. Generelle Verlangsamung, unabhängig von Modalität; stärker bei komplexen Wahlreaktionen.</div></div></div>
+    </div>
+    <div class="q-actions"><button class="reveal">Lösung aufdecken</button></div>
+    <div class="solution"><span class="sol-lbl">Lösung</span>Korrekt: <span class="ans">Aussage 1, 2, 3 und 5</span>; falsch ist 4 (semantisches Gedächtnis bleibt weitgehend erhalten). <em>Aussage 3 ist ein Grenzfall – siehe Begründung.</em></div>
+  </div>
+
+  <div class="q" data-type="multi">
+    <div class="q-head"><span class="q-num">Frage 3</span><span class="q-type">Mehrfachauswahl · Laborstudien</span></div>
+    <div class="q-body">Bei welchen der folgenden Messungen in Laborstudien könnte (auf Basis der bekannten Effekte von Alter auf die kognitive Leistung) das Alter der Teilnehmer das Ergebnis beeinflussen?</div>
+    <div class="q-opts">
+      <div class="opt" data-correct="false"><span class="mark"></span><div>Messung der Qualität der sozialen Interaktion innerhalb eines Teams vor Ort vs. online<div class="why">Eher nicht – soziale Interaktionsqualität ist keine der Leistungsdomänen, die im Alter systematisch abnehmen (komplexe/schnelle/Arbeitsgedächtnis-Aufgaben, Ausnahme Vigilanz &amp; implizit).</div></div></div>
+      <div class="opt" data-correct="true"><span class="mark"></span><div>Messung der Leistung bei einer Coding-Aufgabe, abhängig von der Anzahl und Dauer der Unterbrechungen von außen<div class="why">Richtig. Ablenkung/Unterbrechung trifft Ältere stärker (Inhibitionsdefizit, Frontallappen-Hypothese) → Alter beeinflusst das Ergebnis.</div></div></div>
+      <div class="opt" data-correct="true"><span class="mark"></span><div>Messung der Zeit von Aufkommen einer Warnung bis zur fertigen Bearbeitung in einem neuen Programm für sicherheitskritische Situationen<div class="why">Richtig. Reaktionszeit ist im Alter verlangsamt, besonders bei komplexen/neuen Aufgaben → Alter beeinflusst die Bearbeitungszeit.</div></div></div>
+      <div class="opt" data-correct="true"><span class="mark"></span><div>Leistung in einer Zweitaufgabe, bei der die Hauptstädte verschiedener Länder zu nennen sind<div class="why">Richtig. Zweitaufgabe = geteilte Aufmerksamkeit (im Alter schlechter). <em>(Der Abruf der Hauptstädte selbst ist semantisches Wissen und bliebe erhalten – das Alter wirkt hier über die geteilte Aufmerksamkeit.)</em></div></div></div>
+    </div>
+    <div class="q-actions"><button class="reveal">Lösung aufdecken</button></div>
+    <div class="solution"><span class="sol-lbl">Lösung</span>Korrekt: <span class="ans">Aussage 2, 3 und 4</span> – alle betreffen Ablenkung, Reaktionszeit oder geteilte Aufmerksamkeit.</div>
+  </div>
+
+  <div class="q" data-type="fill">
+    <div class="q-head"><span class="q-num">Frage 4</span><span class="q-type">Lücken · Alterstheorien</span></div>
+    <div class="q-body"><div class="scenario">Timothy Salthouse entwickelte 1988 die sogenannte (1)-Hypothese, in der er einen Zusammenhang zwischen den Konsequenzen des Alters und den zur Verfügung stehenden Ressourcen des menschlichen Gehirns beschreibt. Eine dritte Theorie bildet die (2)-Hypothese. Hier sucht man die Gründe für die Effekte des Alters in der Verkleinerung und schlechteren Durchblutung des namensgebenden Bereichs des Großhirns.</div>
+      Was kommt in die Lücken?</div>
+    <div class="fill">
+      <div class="row"><span class="lab">(1)</span><input type="text" placeholder="…"></div>
+      <div class="row"><span class="lab">(2)</span><input type="text" placeholder="…"></div>
+    </div>
+    <div class="q-actions"><button class="reveal">Lösung aufdecken</button></div>
+    <div class="solution"><span class="sol-lbl">Lösung</span>
+      (1) <span class="ans">Verarbeitungsressourcen</span>-Hypothese (Salthouse 1988) · (2) <span class="ans">Frontallappen</span>-Hypothese (Verkleinerung/schlechtere Durchblutung des Frontallappens → Inhibitionsdefizit).</div>
+  </div>
+
+  <div class="q" data-type="fill">
+    <div class="q-head"><span class="q-num">Frage 5</span><span class="q-type">Aufzählung · „Erfahrung"</span></div>
+    <div class="q-body"><div class="scenario">Warum kann es sein, dass beim Vergleich zwischen älteren und jungen Dachdeckern keine Unterschiede in der Leistung erkennbar sind?</div>
+      Nennen Sie mindestens 2 Gründe, die unter den Begriff „Erfahrung" fallen!</div>
+    <div class="fill">
+      <div class="row"><span class="lab">1</span><input type="text" placeholder="…"></div>
+      <div class="row"><span class="lab">2</span><input type="text" placeholder="…"></div>
+      <div class="row"><span class="lab">3</span><input type="text" placeholder="… (optional)"></div>
+    </div>
+    <div class="q-actions"><button class="reveal">Lösung aufdecken</button></div>
+    <div class="solution"><span class="sol-lbl">Lösung (2 genügen)</span>
+      <span class="ans">mehr Fachwissen</span> · <span class="ans">bessere Strategien / Arbeitsstrategien</span> · <span class="ans">Kompensation durch Artefakte</span> · <span class="ans">bessere Integration von Teilaufgaben</span> · <span class="ans">Vermeidung bestimmter Tätigkeiten</span>. (Wird „Erfahrung" kontrolliert, verschwindet der Alterseffekt.)</div>
+  </div>
+
+  <div class="q" data-type="fill">
+    <div class="q-head"><span class="q-num">Frage 6</span><span class="q-type">Aufzählung · Methodik</span></div>
+    <div class="q-body">Nennen Sie mindestens 2 Gründe, warum kein Leistungsunterschied erkennbar ist, die unter den Begriff „Methodische Probleme" fallen!</div>
+    <div class="fill">
+      <div class="row"><span class="lab">1</span><input type="text" placeholder="…"></div>
+      <div class="row"><span class="lab">2</span><input type="text" placeholder="…"></div>
+      <div class="row"><span class="lab">3</span><input type="text" placeholder="… (optional)"></div>
+    </div>
+    <div class="q-actions"><button class="reveal">Lösung aufdecken</button></div>
+    <div class="solution"><span class="sol-lbl">Lösung (2 genügen)</span>
+      <span class="ans">Die „alt-Alten" fehlen</span> (Selektion) · <span class="ans">Reliabilität der Beurteilung/Leistungsmaße</span> · <span class="ans">kleine Stichproben</span> · <span class="ans">Selektionseffekte</span> (Aufteilung Jung/Alt nach Aufgaben, Entlassung/Rente &amp; Beförderung).</div>
+  </div>
+
+  <div class="q" data-type="open">
+    <div class="q-head"><span class="q-num">Frage 7</span><span class="q-type">offen · Anwendung</span></div>
+    <div class="q-body"><div class="scenario">Auszug einer Anleitung zur Inbetriebnahme eines Satellitenreceivers: „Um den Receiver in Betrieb zu nehmen, befolgen Sie bitte die folgenden Schritte: 1. Schließen Sie das Gerät an eine Stromquelle an. 2. Verbinden Sie nun das Kabel Ihrer Satellitenschüssel mit dem dafür vorgesehenen Anschluss …" (heller Text auf dunkelblauem Grund).</div>
+      Nennen Sie mindestens 3 Verbesserungsvorschläge, um diese Beschreibung auch für ältere Erwachsene verständlicher zu gestalten.</div>
+    <textarea placeholder="Deine Antwort …"></textarea>
+    <div class="q-actions"><button class="reveal">Musterlösung aufdecken</button></div>
+    <div class="solution"><span class="sol-lbl">Musterlösung (3 genügen)</span>
+      <ol>
+        <li><span class="ans">Höherer Kontrast &amp; keine ungünstige Farbkombination</span> – dunkler Text auf hellem Grund statt hell auf dunkelblau (reduzierte Kontrastsensitivität im Alter).</li>
+        <li><span class="ans">Größere Schrift</span> – wegen verschobenem Nahpunkt / geringerer Sehschärfe.</li>
+        <li><span class="ans">Unterstützung durch Bilder/Grafiken</span> zu jedem Schritt – entlastet Arbeitsgedächtnis und Textverarbeitung.</li>
+        <li><span class="ans">Kurze, klar nummerierte Schritte</span> – weniger Informationslast pro Schritt (reduzierte Verarbeitungsressourcen).</li>
+        <li>Ausreichende <span class="ans">Beleuchtungsempfehlung</span>/blendfreie Gestaltung.</li>
+      </ol></div>
+  </div>
+</section>
+
+<section class="topic" id="t7">
+  <h2><span class="num">08</span> Sozialpsychologie I – Sozialer Einfluss</h2>
+  <p class="lead">Normen, Konformität, sozialer Vergleich, Gehorsam, Manipulationsstrategien.</p>
+
+  <div class="card">
+    <div class="box def"><span class="lbl">Definition Sozialpsychologie</span>Befasst sich mit dem Einfluss der <strong>tatsächlichen oder vorgestellten Anwesenheit anderer</strong> auf Erleben und Verhalten (Gollwitzer &amp; Schmitt 2009). Untersucht <strong>impliziten</strong> und <strong>expliziten</strong> sozialen Einfluss.</div>
+  </div>
+
+  <div class="card">
+    <h3>Normen &amp; Konformität</h3>
+    <div class="box def"><span class="lbl">Norm</span>Erwartungen der sozialen Gemeinschaft, wie man sich verhalten soll (Orientierungsfunktion; soziale Identität).</div>
+    <ul>
+      <li><span class="term">Sherif (1936)</span>: Urteilshomogenisierung beim <strong>autokinetischen Effekt</strong> → spontane Entstehung von Gruppennormen.</li>
+      <li><span class="term">Asch (1951)</span>: Konformität im <strong>Majoritätenparadigma</strong>. 76 % gaben mind. einmal ein konformes (falsches) Urteil ab; Fehlerquote Exp. 36,8 % vs. Kontrolle 0,7 %.</li>
+    </ul>
+    <h4>Moderatorvariablen der Konformität</h4>
+    <div class="two">
+      <div><strong>Personal:</strong> selbstsicher/unsicher-unabhängig; wahrnehmungs- vs. urteilskonform.</div>
+      <div><strong>Situational:</strong> Anwesenheit anderer; Größe der Majorität; öffentliche vs. anonyme Urteilsabgabe.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Theorie sozialer Vergleichsprozesse (Festinger, 1954)</h3>
+    <p>9 Hypothesen – Kern:</p>
+    <ol class="list">
+      <li>Bedürfnis, eigene Fähigkeiten und Meinungen <strong>richtig einzuschätzen</strong>.</li>
+      <li>Fehlen objektive Kriterien → <strong>sozialer Vergleich</strong> (objektive Kriterien werden bevorzugt).</li>
+      <li>Vergleich mit <strong>ähnlichen</strong> Personen bevorzugt (bei großer Unähnlichkeit sinkt die Vergleichstendenz).</li>
+      <li>Bei <strong>Fähigkeiten</strong> gibt es einen Druck zur Verbesserung, bei Meinungen nicht.</li>
+      <li>Bei Fähigkeiten gibt es objektive Änderungs-Beschränkungen, bei Meinungen nicht.</li>
+      <li>Aufgeben des Vergleichs mit Unähnlichen geht mit Feindseligkeit/Abwertung einher.</li>
+      <li>Faktoren der Gruppenrelevanz beeinflussen das <strong>Uniformitätsbedürfnis</strong> (je attraktiver die Gruppe, desto stärker).</li>
+    </ol>
+    <p><strong>Fazit:</strong> Menschen streben nach richtiger Selbsteinschätzung (objektiv &gt; sozial); ähnliche Personen sind bessere Vergleichsobjekte; in Gruppen herrscht Streben nach Uniformität.</p>
+  </div>
+
+  <div class="card">
+    <h3>Gehorsam – Milgram (1963 ff.)</h3>
+    <ul>
+      <li>Lehrer (VP) bestraft Schüler (Vertrauter) mit E-Schocks 15–450 V (30 Stufen).</li>
+      <li>Eskalierendes Schüler-Skript (ab 150 V Abbruchbitte) und standardisiertes VL-Skript („Das Experiment erfordert, dass Sie weitermachen“ …).</li>
+    </ul>
+    <h4>Moderatorvariablen</h4>
+    <ul>
+      <li>Gehorsam <strong>sinkt</strong> bei größerer physischer/psychischer Nähe zum Opfer; wenn Helfer aussteigen.</li>
+      <li>Gehorsam <strong>steigt</strong>, wenn Helfer bedingungslos gehorchen; abhängig von Setting/Status/Verhalten des VL.</li>
+    </ul>
+    <p>Diskussion: psychologisch (Entscheidungen ≠ „gesunder Menschenverstand“), politisch (leicht zu inhumanem Verhalten zu bewegen), ethisch (problematische Methode).</p>
+  </div>
+
+  <div class="card">
+    <h3>Manipulationsstrategien</h3>
+    <p>Mechanismen: Problembewusstsein/Betroffenheit, Reziprozitätsnormen, gemeinsame Identität, Appell an soziale Verantwortung, Schaffen von Verbindlichkeit (Dissonanz).</p>
+    <div class="tbl"><table>
+      <thead><tr><th>Technik</th><th>Prinzip</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Foot-in-the-Door</strong></td><td>kleiner Gefallen zuerst, dann großer</td></tr>
+        <tr><td><strong>Door-in-the-Face</strong></td><td>großer Gefallen zuerst (abgelehnt), dann kleiner</td></tr>
+        <tr><td><strong>Low-Ball</strong></td><td>gutes Angebot (nicht möglich), dann schlechteres (mögliches)</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="topic" id="ct-einfluss">
+  <h2><span class="num">▸</span> Case-Train: Sozialer Einfluss</h2>
+
+  <div class="q" data-type="multi">
+    <div class="q-head"><span class="q-num">Frage 1</span><span class="q-type">Mehrfachauswahl · Definition</span></div>
+    <div class="q-body">Welche Aussagen zur Definition der Sozialpsychologie sind korrekt?</div>
+    <div class="q-opts">
+      <div class="opt" data-correct="false"><span class="mark"></span><div>Sozialpsychologie beschäftigt sich mit Situationen, in denen andere Personen tatsächlich anwesend sind, nicht aber mit Situationen, in denen sich die Anwesenheit lediglich vorgestellt wird.<div class="why">Falsch. Die Definition umfasst ausdrücklich die <strong>tatsächliche oder vorgestellte</strong> Anwesenheit anderer.</div></div></div>
+      <div class="opt" data-correct="true"><span class="mark"></span><div>Beispiele für expliziten sozialen Einfluss sind Gehorsam und Manipulationsstrategien.<div class="why">Richtig. Gehorsam (Milgram) und Manipulationsstrategien sind expliziter Einfluss; Normen/Konformität/sozialer Vergleich sind impliziter Einfluss.</div></div></div>
+      <div class="opt" data-correct="false"><span class="mark"></span><div>Implizite Mechanismen der Beeinflussung durch andere sind kein Teil der Sozialpsychologie, sondern Teil der differentiellen Psychologie.<div class="why">Falsch. Sozialpsychologie untersucht ausdrücklich <strong>impliziten und expliziten</strong> sozialen Einfluss.</div></div></div>
+    </div>
+    <div class="q-actions"><button class="reveal">Lösung aufdecken</button></div>
+    <div class="solution"><span class="sol-lbl">Lösung</span>Korrekt: nur <span class="ans">Aussage 2</span>.</div>
+  </div>
+
+  <div class="q" data-type="fill">
+    <div class="q-head"><span class="q-num">Frage 2</span><span class="q-type">Aufzählung · mind. 3</span></div>
+    <div class="q-body"><div class="scenario">Ein Forscher untersucht Konformität: Eine Gruppe von 8 Teilnehmern, von denen nur einer eine echte Versuchsperson ist, gibt Einschätzungen ab (z. B. „Sehen Sie einen Unterschied zwischen diesen beiden Bildern?").</div>
+      Nennen Sie mindestens 3 Moderatorvariablen, die in einem solchen Szenario die Einschätzung der echten Versuchsperson beeinflussen könnten.</div>
+    <div class="fill">
+      <div class="row"><span class="lab">1</span><input type="text" placeholder="…"></div>
+      <div class="row"><span class="lab">2</span><input type="text" placeholder="…"></div>
+      <div class="row"><span class="lab">3</span><input type="text" placeholder="…"></div>
+    </div>
+    <div class="q-actions"><button class="reveal">Lösung aufdecken</button></div>
+    <div class="solution"><span class="sol-lbl">Lösung (3 genügen)</span>
+      <strong>Situational:</strong> <span class="ans">Anwesenheit anderer Personen</span> · <span class="ans">Größe der Majorität</span> · <span class="ans">öffentliche vs. anonyme Urteilsabgabe</span>. <strong>Personal:</strong> <span class="ans">selbstsicher/unsicher-unabhängig</span>, wahrnehmungs- vs. urteilskonform.</div>
+  </div>
+
+  <div class="q" data-type="multi">
+    <div class="q-head"><span class="q-num">Frage 3</span><span class="q-type">Mehrfachauswahl · Festinger</span></div>
+    <div class="q-body">Welche der folgenden Aussagen sind laut Festingers Theorie sozialer Vergleichsprozesse korrekt?</div>
+    <div class="q-opts">
+      <div class="opt" data-correct="false"><span class="mark"></span><div>In sozialen Gruppen streben Menschen nach Individualismus, nicht nach Uniformität.<div class="why">Falsch. In sozialen Gruppen gibt es ein Streben nach <strong>Uniformität</strong>.</div></div></div>
+      <div class="opt" data-correct="true"><span class="mark"></span><div>In sozialen Gruppen entsteht ein Druck zur Verbesserung der eigenen Meinung.<div class="why">Grundsätzlich richtig im Sinne des Uniformitäts-/Vergleichsdrucks. <em>(Beachte die Feinheit aus der VL: Verbesserungsdruck gilt v. a. für Fähigkeiten; hier wird die Gruppen-Uniformität als korrekt gewertet.)</em></div></div></div>
+      <div class="opt" data-correct="true"><span class="mark"></span><div>Menschen bevorzugen es, sich selbst mit anderen zu vergleichen, die ihnen ähnlich sind.<div class="why">Richtig – Vergleich mit ähnlichen Personen wird bevorzugt (Hypothese 3).</div></div></div>
+      <div class="opt" data-correct="true"><span class="mark"></span><div>Meinungseinschätzungen mit Hilfe sozialer Vergleiche werden gegenüber Vergleichsmöglichkeiten auf Basis objektiver Kriterien bevorzugt.<div class="why">Vorsicht – laut Festinger werden eigentlich <strong>objektive</strong> Kriterien bevorzugt; sozialer Vergleich tritt erst ein, wenn keine objektiven vorliegen. <em>Diese Aussage solltest du gegen die Case-Train-Musterlösung prüfen – nach Theorie wäre sie falsch.</em></div></div></div>
+      <div class="opt" data-correct="true"><span class="mark"></span><div>Befindet man sich nahe dem Modalwert der Gruppenmeinung, wird man versuchen, die Meinungen der anderen zu verändern.<div class="why">Richtig – Hypothese 9: nahe am Modalwert → man versucht eher, andere zu ändern, statt sich selbst.</div></div></div>
+    </div>
+    <div class="q-actions"><button class="reveal">Lösung aufdecken</button></div>
+    <div class="solution"><span class="sol-lbl">Lösung</span>Sicher korrekt: <span class="ans">Aussage 3 und 5</span>; sicher falsch: 1. <strong>Aussagen 2 und 4 sind heikel</strong> (siehe Begründungen) – nach reiner Theorie ist 4 falsch (objektive Kriterien werden bevorzugt). Diese beiden bitte gegen die offizielle Musterlösung abgleichen.</div>
+  </div>
+
+  <div class="q" data-type="multi">
+    <div class="q-head"><span class="q-num">Frage 4</span><span class="q-type">Mehrfachauswahl · Milgram</span></div>
+    <div class="q-body">Welche Aussagen zu Milgrams Gehorsamkeitsexperimenten sind richtig?</div>
+    <div class="q-opts">
+      <div class="opt" data-correct="false"><span class="mark"></span><div>Die Versuchsperson nimmt die Rolle des Schülers ein und es wird gemessen, wie groß die Schockstärke ist, die ausgehalten werden kann.<div class="why">Falsch. Die echte Versuchsperson ist der <strong>Lehrer</strong>, der Schocks <em>verabreicht</em>; der „Schüler" ist ein Vertrauter des Versuchsleiters.</div></div></div>
+      <div class="opt" data-correct="false"><span class="mark"></span><div>Bei einer Weigerung des Lehrers, die Schocks zu verabreichen, wird das Experiment sofort abgebrochen.<div class="why">Falsch. Der Versuchsleiter drängt mit eskalierenden Aufforderungen weiter („Das Experiment erfordert, dass Sie weitermachen" …); abgebrochen wird erst nach mehrfacher Weigerung.</div></div></div>
+      <div class="opt" data-correct="true"><span class="mark"></span><div>Mehr als die Hälfte der Versuchspersonen waren bis zum Schluss gehorsam.<div class="why">Richtig – ein Großteil ging bis zur Maximalspannung (die Mehrheit blieb gehorsam).</div></div></div>
+      <div class="opt" data-correct="true"><span class="mark"></span><div>Abhängig davon, wie gehorsam andere Menschen in der Umgebung sind, steigt bzw. sinkt der Gehorsam der Versuchsperson.<div class="why">Richtig – Moderatorvariable: steigen Helfer aus, sinkt der Gehorsam; gehorchen Helfer bedingungslos, steigt er.</div></div></div>
+      <div class="opt" data-correct="true"><span class="mark"></span><div>Je näher Schüler und Lehrer sich physisch waren, desto geringer war der Gehorsam der Versuchsperson.<div class="why">Richtig – Gehorsam nimmt mit größerer physischer und psychologischer Nähe zum Opfer ab.</div></div></div>
+      <div class="opt" data-correct="true"><span class="mark"></span><div>Das Experiment wird bis heute noch viel repliziert.<div class="why">Richtig – laut Folie wird es bis heute viel diskutiert/repliziert.</div></div></div>
+    </div>
+    <div class="q-actions"><button class="reveal">Lösung aufdecken</button></div>
+    <div class="solution"><span class="sol-lbl">Lösung</span>Korrekt: <span class="ans">Aussage 3, 4, 5 und 6</span>; falsch sind 1 (VP = Lehrer) und 2 (kein sofortiger Abbruch).</div>
+  </div>
+
+  <div class="q" data-type="fill">
+    <div class="q-head"><span class="q-num">Frage 5</span><span class="q-type">Kurzantwort · Manipulation</span></div>
+    <div class="q-body"><div class="scenario">Ein Automobilhändler verhandelt mit einem Kunden. Der Käufer entscheidet sich für einen Wagen zu einem akzeptablen Preis. Als der Verkäufer abschließen möchte, erwähnt er, dass diverse Zusatzleistungen nicht im Preis inbegriffen waren und der Wagen sicher bald vergriffen sei – der Preis läge nun höher als besprochen. Obwohl der Preis jetzt außerhalb des Toleranzbereichs liegt, willigt der Käufer ein.</div>
+      Welche Manipulationsstrategie wurde hier angewandt?</div>
+    <div class="fill"><div class="row"><input type="text" placeholder="…"><span class="suffix">-Technik</span></div></div>
+    <div class="q-actions"><button class="reveal">Lösung aufdecken</button></div>
+    <div class="solution"><span class="sol-lbl">Lösung</span>
+      <span class="ans">Low-Ball</span>-Technik – zuerst ein gutes (aber so nicht haltbares) Angebot, nach der inneren Zusage folgt das schlechtere, aber tatsächlich mögliche Angebot.</div>
+  </div>
+
+  <div class="q" data-type="fill">
+    <div class="q-head"><span class="q-num">Frage 6</span><span class="q-type">Kurzantwort · Manipulation</span></div>
+    <div class="q-body"><div class="scenario">Telefonat: Der Anrufer bittet zunächst um Teilnahme an einer kurzen Umfrage zu Blutspenden. Der Befragte stimmt zu und äußert sich positiv. Schrittweise führt der Anrufer ihn dahin, einer Blutspende grundsätzlich zuzustimmen – und nennt am Ende die Adresse einer Blutspende „ganz in der Nähe".</div>
+      Welche Manipulationsstrategie wurde hier angewandt?</div>
+    <div class="fill"><div class="row"><input type="text" placeholder="…"><span class="suffix">-Technik</span></div></div>
+    <div class="q-actions"><button class="reveal">Lösung aufdecken</button></div>
+    <div class="solution"><span class="sol-lbl">Lösung</span>
+      <span class="ans">Foot-in-the-Door</span>-Technik – erst ein kleiner Gefallen (kurze Umfrage/Zustimmung), dann der schrittweise größere Gefallen (tatsächliche Blutspende).</div>
+  </div>
+</section>
+
+<section class="topic" id="t8">
+  <h2><span class="num">09</span> Sozialpsychologie II – Soziale Einstellungen</h2>
+  <p class="lead">Definition &amp; Funktionen, Genese, Einstellungsänderung, Einstellung↔Verhalten, Balance- &amp; Dissonanztheorie.</p>
+
+  <div class="card">
+    <div class="box def"><span class="lbl">Definition (Gollwitzer &amp; Schmitt 2009)</span>Einstellungen sind <strong>Prädispositionen</strong>, auf eine bestimmte Klasse von Objekten mit bestimmten Formen des Verhaltens zu reagieren.</div>
+    <h4>Funktionen</h4>
+    <ul><li>Wissensfunktion</li><li>instrumentelle Funktion</li><li>selbstwertdienliche Funktion</li><li>identitätsstiftende Funktion (Selbstkonsistenz, Selbstäußerung)</li></ul>
+  </div>
+
+  <div class="card">
+    <h3>Genese von Einstellungen</h3>
+    <ul>
+      <li><strong>Operante Konditionierung</strong> (Insko 1965).</li>
+      <li><strong>Modelllernen</strong> (Bandura 1979): Imitation, wenn Modell belohnt wurde – gilt auch für Einstellungen (Religion, Partei …).</li>
+      <li><strong>Rationales Konstrukt:</strong> Erwartung wertvoller Bekräftigung fördert positive Einstellung.</li>
+      <li><strong>Klassische Konditionierung:</strong> US überträgt Valenz auf CS; <span class="term">Mere-Exposure-Effekt</span> (Zajonc 1968): positive Einstellung allein durch bloße Darbietung.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Einstellungsänderung durch Überzeugung – ELM (Petty &amp; Cacioppo 1986)</h3>
+    <div class="two">
+      <div><h4>Zentrale Route</h4><ul><li>rationale Abwägung von Argumenten</li><li>wenn Person <strong>motiviert &amp; fähig</strong></li></ul></div>
+      <div><h4>Periphere Route</h4><ul><li>Verarbeitung nebensächlicher Reize</li><li>wenn Person <strong>nicht motiviert / nicht fähig</strong></li></ul></div>
+    </div>
+    <h4>Widerstand gegen Überzeugung</h4>
+    <ul>
+      <li><span class="term">Reaktanz</span> (Brehm 1966) bei Einschränkung der Freiheit.</li>
+      <li>Vorwarnung ermöglicht Gegenargumente.</li>
+      <li><span class="term">Impfungseffekt:</span> schwaches Erstargument macht widerstandsfähiger gegen spätere starke Argumente.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Einstellung ↔ Verhalten</h3>
+    <div class="box warn"><span class="lbl">Konsistenzkontroverse</span>Korrelation Einstellung–Verhalten nur <strong>r ≈ .15</strong>. Klassiker: <span class="term">LaPiere (1934)</span> – chinesisches Ehepaar wird in 250/251 Einrichtungen bedient, spätere Fragebögen zeigen jedoch Vorurteile.</div>
+    <p><strong>Moderatoren:</strong> situative &amp; dispositionelle Selbstaufmerksamkeit; Stärke/Verfügbarkeit der Einstellung; <span class="term">Selbstüberwachung (self-monitoring)</span> – hoch → Situation bestimmt Verhalten; niedrig → Einstellung bestimmt Verhalten.</p>
+  </div>
+
+  <div class="card">
+    <h3>Balancetheorie (Heider, 1946)</h3>
+    <ul>
+      <li><strong>P-O-X-Triaden:</strong> Person – andere Person – (Einstellungs-)Objekt, verbunden über positive/negative Relationen.</li>
+      <li><strong>Balanciert</strong>, wenn das Produkt der Vorzeichen positiv ist; unbalancierte Triaden erzeugen Änderungsdruck.</li>
+      <li>Kritik/Erweiterung: nur einfache Fälle; nur pos./neg.; Vorhersage über <strong>Positivitäts-</strong> und <strong>Ökonomieprinzip</strong>.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Dissonanztheorie (Festinger, 1957)</h3>
+    <div class="box def"><span class="lbl">Kern</span>Kognitive Elemente stehen in <strong>konsonanten</strong> oder <strong>dissonanten</strong> Relationen. Dissonanz erzeugt eine <strong>unangenehme Spannung</strong>, die reduziert werden soll (Konsistenzmotiv).</div>
+    <h4>Wege der Dissonanzreduktion</h4>
+    <ol class="list">
+      <li>Änderung von Kognitionen</li>
+      <li>Addition konsonanter Elemente</li>
+      <li>Subtraktion dissonanter Elemente</li>
+      <li>Substitution (dissonante → konsonante Elemente)</li>
+      <li>Veränderung der Wichtigkeit von Kognitionen (Auf-/Abwertung)</li>
+    </ol>
+    <h4>Regeln</h4>
+    <ul><li>kognitiver Aufwand so klein wie möglich (<strong>Ökonomieprinzip</strong>; isolierte Elemente leichter änderbar)</li><li>Effektivität so groß wie möglich</li><li>Erfolg so stabil wie möglich</li></ul>
+    <p><strong>Dissonanz nach Entscheidungen</strong> (Brehm 1956): nach der Wahl wird die gewählte Option auf-, die verworfene abgewertet.</p>
+    <div class="box flag"><span class="lbl">Prüfungsfrage möglich (Probefrage 4!)</span>Seminar-A-vs-B-Szenario. Merke: gewählte Option wird <strong>attraktiver</strong> (nicht weniger); ähnliche Attraktivität der Optionen → <strong>mehr</strong> Dissonanz; bei <strong>Zulosung</strong> (keine freie Entscheidung) tritt keine Nachentscheidungsdissonanz auf.</div>
+  </div>
+</section>
+
+<section class="topic" id="ct-einstellung">
+  <h2><span class="num">▸</span> Case-Train: Soziale Einstellungen</h2>
+  <div class="box warn" style="margin-bottom:14px"><span class="lbl">Hinweis</span>F1–F4 &amp; F7–F10 sind aus Folien/Antwort-Keys sicher rekonstruiert. Die beiden Ankreuz-Fragen <strong>F5 &amp; F6</strong> sind aus der Theorie rekonstruiert, weil mir die Original-Screenshots gerade nicht vorliegen – Aussagen ggf. gegen das echte Case-Train abgleichen.</div>
+
+  <div class="q" data-type="fill">
+    <div class="q-head"><span class="q-num">Frage 1</span><span class="q-type">Lücken · Definition</span></div>
+    <div class="q-body">Einstellungen sind (1), auf eine bestimmte (2) mit bestimmten (3) zu reagieren. (Gollwitzer &amp; Schmitt 2009)</div>
+    <div class="fill">
+      <div class="row"><span class="lab">(1)</span><input type="text" placeholder="…"></div>
+      <div class="row"><span class="lab">(2)</span><input type="text" placeholder="…"></div>
+      <div class="row"><span class="lab">(3)</span><input type="text" placeholder="…"></div>
+    </div>
+    <div class="q-actions"><button class="reveal">Lösung aufdecken</button></div>
+    <div class="solution"><span class="sol-lbl">Lösung</span>
+      (1) <span class="ans">Prädispositionen</span> · (2) <span class="ans">Klasse von Objekten</span> · (3) <span class="ans">Formen des Verhaltens</span>.</div>
+  </div>
+
+  <div class="q" data-type="open">
+    <div class="q-head"><span class="q-num">Frage 2</span><span class="q-type">offen · Genese</span></div>
+    <div class="q-body">Erklären Sie die Entstehung von Einstellungen durch <strong>operante Konditionierung</strong> und nennen Sie ein Beispiel aus der Vorlesung.</div>
+    <textarea placeholder="Deine Antwort …"></textarea>
+    <div class="q-actions"><button class="reveal">Musterlösung aufdecken</button></div>
+    <div class="solution"><span class="sol-lbl">Musterlösung</span>
+      Einstellungen können über <span class="ans">Verstärkung/Bekräftigung</span> gelernt werden: wird eine geäußerte (positive) Bewertung belohnt, wird die Einstellung wahrscheinlicher/positiver.<br>
+      <strong>Beispiel (Insko 1965):</strong> telefonische Befragung von Psychologie-Studierenden auf Hawaii über ein Aloha-Festival für Touristen; positive Äußerungen wurden verbal bekräftigt („gut“) → später positivere Einstellung gegenüber dem Festival.</div>
+  </div>
+
+  <div class="q" data-type="fill">
+    <div class="q-head"><span class="q-num">Frage 3</span><span class="q-type">offen · ELM</span></div>
+    <div class="q-body">Nennen und erklären Sie die zwei Routen der Überzeugung (Elaboration Likelihood Model, Petty &amp; Cacioppo 1986) und wann welche greift.</div>
+    <div class="fill">
+      <div class="row"><span class="lab">1</span><input type="text" placeholder="Route + wann"></div>
+      <div class="row"><span class="lab">2</span><input type="text" placeholder="Route + wann"></div>
+    </div>
+    <div class="q-actions"><button class="reveal">Lösung aufdecken</button></div>
+    <div class="solution"><span class="sol-lbl">Lösung</span>
+      <span class="ans">Zentrale Route:</span> rationale Abwägung der Argumente – wenn die Person <strong>motiviert und fähig</strong> ist.<br>
+      <span class="ans">Periphere Route:</span> Verarbeitung nebensächlicher Reize (Attraktivität, Anzahl, Stimmung) – wenn die Person <strong>nicht motiviert und/oder nicht fähig</strong> ist.</div>
+  </div>
+
+  <div class="q" data-type="tf">
+    <div class="q-head"><span class="q-num">Frage 4</span><span class="q-type">Einfachauswahl · ELM</span></div>
+    <div class="q-body"><div class="scenario">Klaus möchte sich ein teures Notebook kaufen. Er kennt sich mit Technik gut aus, ist hoch motiviert und vergleicht sorgfältig Prozessor, Speicher und Akkulaufzeit der Modelle.</div>
+      Über welche Route wird Klaus am ehesten überzeugt? <em>(Fragetext rekonstruiert)</em></div>
+    <div class="q-opts">
+      <div class="opt tf" data-correct="true"><span class="mark"></span><div>Zentrale Route<div class="why">Richtig. Klaus ist motiviert <strong>und</strong> fähig → er wägt die tatsächlichen Argumente rational ab.</div></div></div>
+      <div class="opt tf" data-correct="false"><span class="mark"></span><div>Periphere Route<div class="why">Falsch. Die periphere Route greift bei geringer Motivation/Fähigkeit – dann zählen Nebenreize statt Argumente.</div></div></div>
+    </div>
+    <div class="q-actions"><button class="reveal">Lösung aufdecken</button></div>
+    <div class="solution"><span class="sol-lbl">Lösung</span><span class="ans">Zentrale Route</span>.</div>
+  </div>
+
+  <div class="q" data-type="multi">
+    <div class="q-head"><span class="q-num">Frage 5</span><span class="q-type">Mehrfachauswahl · Dissonanz <em>(rekonstruiert)</em></span></div>
+    <div class="q-body"><div class="scenario">Klaus hat sich – nach längerem Abwägen zwischen zwei etwa gleich attraktiven Notebooks – für Modell A entschieden.</div>
+      Welche Aussagen auf Basis der Dissonanztheorie (Festinger) sind richtig?</div>
+    <div class="q-opts">
+      <div class="opt" data-correct="true"><span class="mark"></span><div>Nach der Entscheidung wertet Klaus Modell A auf und Modell B ab.<div class="why">Richtig – Nachentscheidungsdissonanz: die gewählte Option wird aufgewertet, die verworfene abgewertet (Brehm 1956).</div></div></div>
+      <div class="opt" data-correct="false"><span class="mark"></span><div>Weil beide Modelle ähnlich attraktiv waren, entsteht besonders <em>wenig</em> Dissonanz.<div class="why">Falsch – je ähnlicher die Attraktivität, desto <strong>größer</strong> die Dissonanz (die Vorzüge der verworfenen Option wiegen schwerer).</div></div></div>
+      <div class="opt" data-correct="true"><span class="mark"></span><div>Klaus kann Dissonanz reduzieren, indem er konsonante Elemente hinzufügt („viele Freunde haben auch Modell A“).<div class="why">Richtig – Addition konsonanter Elemente ist ein anerkannter Reduktionsweg.</div></div></div>
+      <div class="opt" data-correct="false"><span class="mark"></span><div>Hätte man Klaus ein Modell zugelost, wäre die Nachentscheidungsdissonanz genauso groß.<div class="why">Falsch – ohne <strong>freie Entscheidung</strong> (Zulosung) entsteht keine Nachentscheidungsdissonanz.</div></div></div>
+    </div>
+    <div class="q-actions"><button class="reveal">Lösung aufdecken</button></div>
+    <div class="solution"><span class="sol-lbl">Lösung</span>Korrekt: <span class="ans">Aussage 1 und 3</span>. <em>(Aussagen aus der Theorie rekonstruiert – gegen Original prüfen.)</em></div>
+  </div>
+
+  <div class="q" data-type="multi">
+    <div class="q-head"><span class="q-num">Frage 6</span><span class="q-type">Mehrfachauswahl · Überzeugung <em>(rekonstruiert)</em></span></div>
+    <div class="q-body">Welche Aussagen zur Einstellungsänderung durch Überzeugung sind richtig?</div>
+    <div class="q-opts">
+      <div class="opt" data-correct="true"><span class="mark"></span><div>Ist eine Person motiviert und fähig, wirkt vor allem die Stärke der Argumente (zentrale Route).<div class="why">Richtig – Kernvorhersage des ELM.</div></div></div>
+      <div class="opt" data-correct="false"><span class="mark"></span><div>Eine Vorwarnung vor einem Beeinflussungsversuch macht die Überzeugung wahrscheinlicher.<div class="why">Falsch – Vorwarnung ermöglicht die Bildung von <strong>Gegenargumenten</strong> und erhöht den Widerstand.</div></div></div>
+      <div class="opt" data-correct="true"><span class="mark"></span><div>Der Impfungseffekt: ein schwaches Erstargument macht widerstandsfähiger gegen spätere starke Argumente.<div class="why">Richtig – wie bei einer Impfung wird „abgehärtet“.</div></div></div>
+      <div class="opt" data-correct="false"><span class="mark"></span><div>Reaktanz erhöht die Zustimmung zur eingeschränkten Position.<div class="why">Falsch – Reaktanz (Brehm 1966) führt zu <strong>Ablehnung</strong>, wenn die Freiheit eingeschränkt wird.</div></div></div>
+      <div class="opt" data-correct="false"><span class="mark"></span><div>Bei geringer Motivation entscheidet die Argumentstärke, nicht die Anzahl der Reize.<div class="why">Falsch – bei geringer Motivation greift die <strong>periphere</strong> Route: Nebenreize/Anzahl statt Argumentstärke (Perry et al. 1979).</div></div></div>
+    </div>
+    <div class="q-actions"><button class="reveal">Lösung aufdecken</button></div>
+    <div class="solution"><span class="sol-lbl">Lösung</span>Korrekt: <span class="ans">Aussage 1 und 3</span>. <em>(Aussagen aus der Theorie rekonstruiert – gegen Original prüfen.)</em></div>
+  </div>
+
+  <div class="q" data-type="fill">
+    <div class="q-head"><span class="q-num">Frage 7</span><span class="q-type">Aufzählung · mind. 3</span></div>
+    <div class="q-body">Nennen Sie mindestens 3 <strong>methodische Aspekte</strong>, die die niedrige Korrelation zwischen Einstellung und Verhalten (r ≈ .15) erklären.</div>
+    <div class="fill">
+      <div class="row"><span class="lab">1</span><input type="text" placeholder="…"></div>
+      <div class="row"><span class="lab">2</span><input type="text" placeholder="…"></div>
+      <div class="row"><span class="lab">3</span><input type="text" placeholder="…"></div>
+    </div>
+    <div class="q-actions"><button class="reveal">Lösung aufdecken</button></div>
+    <div class="solution"><span class="sol-lbl">Lösung (3 genügen)</span>
+      <span class="ans">Eingeschränkte Validität &amp; Reliabilität</span> der Messung · <span class="ans">eingeschränkte Varianz</span> beim Verhalten · <span class="ans">normative Beschränkungen</span> beim Verhalten · <span class="ans">„Itemschwierigkeit“</span> beim Verhalten · <span class="ans">asymmetrischer Spezifitätsgrad</span> (Einstellung allgemein vs. Verhalten spezifisch).</div>
+  </div>
+
+  <div class="q" data-type="open">
+    <div class="q-head"><span class="q-num">Frage 8</span><span class="q-type">offen · Balancetheorie</span></div>
+    <div class="q-body"><div class="scenario">Dieter mag Sophia (positiv). Sophia liebt Techno (positiv). Dieter selbst kann Techno überhaupt nicht ausstehen (negativ). – Die Triade ist damit <strong>unbalanciert</strong>.</div>
+      Nennen Sie 3 Möglichkeiten, wie Dieter die Triade nach Heiders Balancetheorie wieder ins Gleichgewicht bringen kann. <em>(Namen rekonstruiert)</em></div>
+    <textarea placeholder="Deine Antwort …"></textarea>
+    <div class="q-actions"><button class="reveal">Musterlösung aufdecken</button></div>
+    <div class="solution"><span class="sol-lbl">Musterlösung</span>
+      Balance herrscht, wenn das <strong>Produkt der drei Vorzeichen positiv</strong> ist. Aktuell: (+)(+)(−) = negativ → unbalanciert. Dieter kann <em>eine</em> Relation umkehren:
+      <ol>
+        <li><span class="ans">Dieter beginnt, Techno doch zu mögen</span> (P–X wird positiv) → (+)(+)(+).</li>
+        <li><span class="ans">Dieter geht auf Distanz zu Sophia</span> (P–O wird negativ) → (−)(+)(−).</li>
+        <li><span class="ans">Dieter redet sich ein, dass Sophia Techno eigentlich gar nicht mag</span> (O–X wird negativ) → (+)(−)(−).</li>
+      </ol>
+      Jede dieser Änderungen macht das Vorzeichenprodukt wieder positiv.</div>
+  </div>
+
+  <div class="q" data-type="open">
+    <div class="q-head"><span class="q-num">Frage 9</span><span class="q-type">offen · Dissonanzreduktion</span></div>
+    <div class="q-body"><div class="scenario">Klaus ist überzeugt, fleißig zu studieren, verbringt aber die meiste Zeit mit Feiern statt mit Lernen – er erlebt kognitive Dissonanz.</div>
+      Nennen Sie 3 Wege, wie Klaus diese Dissonanz reduzieren kann. <em>(Szenario rekonstruiert)</em></div>
+    <textarea placeholder="Deine Antwort …"></textarea>
+    <div class="q-actions"><button class="reveal">Musterlösung aufdecken</button></div>
+    <div class="solution"><span class="sol-lbl">Musterlösung (3 aus 5)</span>
+      <ol>
+        <li><span class="ans">Änderung von Kognitionen:</span> „Für mein Fach reicht es, kurz vor der Klausur zu lernen.“</li>
+        <li><span class="ans">Addition konsonanter Elemente:</span> „In den Partygesprächen lerne ich auch etwas / knüpfe wichtige Kontakte.“</li>
+        <li><span class="ans">Subtraktion dissonanter Elemente:</span> nicht mehr an die versäumte Lernzeit denken.</li>
+        <li><span class="ans">Substitution</span> bzw. <span class="ans">Veränderung der Wichtigkeit</span>: „Studienerfolg ist ohnehin nicht so wichtig / das Studentenleben zählt mehr.“</li>
+      </ol></div>
+  </div>
+
+  <div class="q" data-type="fill">
+    <div class="q-head"><span class="q-num">Frage 10</span><span class="q-type">Lücken · Regeln</span></div>
+    <div class="q-body">Ergänzen Sie die drei Regeln der Dissonanzreduktion:
+      <div class="scenario">1. Der kognitive Aufwand soll so klein wie möglich sein – das (1). Je isolierter ein Element, desto (2) ist es zu ändern. · 2. Die (3) der Dissonanzreduktion soll so groß wie möglich sein. · 3. Der Erfolg soll so (4) wie möglich sein.</div></div>
+    <div class="fill">
+      <div class="row"><span class="lab">(1)</span><input type="text" placeholder="…"></div>
+      <div class="row"><span class="lab">(2)</span><input type="text" placeholder="…"></div>
+      <div class="row"><span class="lab">(3)</span><input type="text" placeholder="…"></div>
+      <div class="row"><span class="lab">(4)</span><input type="text" placeholder="…"></div>
+    </div>
+    <div class="q-actions"><button class="reveal">Lösung aufdecken</button></div>
+    <div class="solution"><span class="sol-lbl">Lösung</span>
+      (1) <span class="ans">Ökonomieprinzip</span> · (2) <span class="ans">leichter</span> · (3) <span class="ans">Effektivität</span> · (4) <span class="ans">stabil</span>.</div>
+  </div>
+</section>
+
+<section class="topic" id="t9">
+  <h2><span class="num">10</span> Sozialpsychologie III – Gruppe &amp; Kommunikation</h2>
+  <p class="lead">Was ist eine Gruppe, Gruppeneffekte, Gruppenleistung, Watzlawick, Schulz von Thun.</p>
+
+  <div class="card">
+    <h3>Was ist eine Gruppe? (Johnson &amp; Johnson, 1987)</h3>
+    <p>Zwei oder mehr Personen, die miteinander <strong>interagieren</strong>, sich <strong>zugehörig</strong> fühlen, deren Interaktion durch <strong>Rollen &amp; Normen</strong> strukturiert ist und die ein <strong>gemeinsames Ziel</strong> verfolgen.</p>
+    <h4>5 Phasen der Gruppenformung (Tuckman, 1965)</h4>
+    <div class="tbl"><table>
+      <thead><tr><th>Phase</th><th>Inhalt</th></tr></thead>
+      <tbody>
+        <tr><td>1. Forming</td><td>Orientierung, Kennenlernen</td></tr>
+        <tr><td>2. Storming</td><td>Aushandeln von Zielen, Rollen, Normen</td></tr>
+        <tr><td>3. Norming</td><td>gemeinsame Identität</td></tr>
+        <tr><td>4. Performing</td><td>Festigung der Normen, Arbeit am Ziel</td></tr>
+        <tr><td>5. Adjourning</td><td>Auflösung nach Zielerreichung</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="card">
+    <h3>Effekte von Gruppen auf das Individuum</h3>
+    <ul>
+      <li><span class="term">Soziale Erleichterung</span> (Triplett 1898, Allport 1920): Anwesenheit anderer erhöht die Erregung.</li>
+      <li><span class="term">Mere-Presence-Hypothese</span> (Zajonc 1965): Erleichterung/Hemmung hängt an bloßer Anwesenheit.</li>
+      <li><span class="term">Bewertungsunsicherheit-Hypothese</span> (Cottrell 1972): hängt an der Bewertungsunsicherheit.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Gruppenleistung</h3>
+    <ul>
+      <li>Mehr als die Summe? <strong>Ja</strong> bei Wörter-Puzzle (Shaw 1932); <strong>Nein</strong> beim Tauziehen → <span class="term">Ringelmann-Effekt</span> (1913). Ursache: Motivations- oder Koordinationsverlust?</li>
+      <li><span class="term">Social Loafing</span> (Trittbrettfahren): weniger Anstrengung, wenn andere „mitarbeiten“. Erklärungen: Bewertungsunsicherheit, sozialer Vergleich, Verantwortungsdiffusion. Geringer, wenn Einzelleistung erkennbar ist, Wettbewerb wahrgenommen wird oder klare Ziele bestehen.</li>
+      <li><span class="term">Köhler-Effekt</span>: schwächstes Mitglied strengt sich mehr an (bei mittlerem Leistungsabstand).</li>
+      <li><span class="term">Groupthink</span> (Janis 1972): Risiko homogener Gruppen.</li>
+    </ul>
+    <h4>Aufgabentypen (Steiner, 1972)</h4>
+    <div class="tbl"><table>
+      <thead><tr><th>Typ</th><th>Prinzip</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Additiv</strong></td><td>Einzelleistungen summieren sich</td></tr>
+        <tr><td><strong>Kompensatorisch</strong></td><td>Mittelung der Einzelleistungen</td></tr>
+        <tr><td><strong>Konjunktiv</strong></td><td>schwächstes Mitglied bestimmt das Ergebnis</td></tr>
+        <tr><td><strong>Disjunktiv</strong></td><td>bestes Mitglied bestimmt das Ergebnis</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="card">
+    <h3>Watzlawick – 5 Axiome menschlicher Kommunikation</h3>
+    <p>Grundhaltung: konstruktivistisch (keine objektive, immer individuelle Realität) und systemtheoretisch (Reaktion + Kontext, nicht nur Einzelverhalten).</p>
+    <ol class="list">
+      <li><strong>„Man kann nicht nicht kommunizieren.“</strong> Man kann sich Kommunikation nicht entziehen.</li>
+      <li>Jede Kommunikation hat einen <strong>Inhalts- und einen Beziehungsaspekt</strong>; der Beziehungsaspekt bestimmt den Inhaltsaspekt (Metakommunikation).</li>
+      <li>Die Natur der Beziehung wird durch die <strong>Interpunktion</strong> der Kommunikationsabläufe bestimmt (Kommunikation ist nicht linear).</li>
+      <li>Kommunikation nutzt <strong>digitale</strong> (Syntax, Inhalt) und <strong>analoge</strong> (Semantik, Beziehung) Modalitäten.</li>
+      <li>Kommunikationsabläufe sind <strong>symmetrisch</strong> (Gleichheit) oder <strong>komplementär</strong> (superior/inferior).</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Schulz von Thun – 4 Seiten einer Nachricht</h3>
+    <p>Jede Nachricht hat vier Seiten – der Sender sendet mit „vier Schnäbeln“, der Empfänger hört mit „vier Ohren“:</p>
+    <ul>
+      <li><span class="term">Sachebene</span> – worüber ich informiere</li>
+      <li><span class="term">Selbstkundgabe/Selbstoffenbarung</span> – was ich von mir zeige</li>
+      <li><span class="term">Beziehungsseite</span> – was ich von dir halte / wie wir zueinander stehen</li>
+      <li><span class="term">Appellseite</span> – was ich erreichen will</li>
+    </ul>
+    <p>Missverständnisse entstehen, wenn Sender und Empfänger unterschiedliche Seiten betonen (Kapern-Beispiel: „Was ist das Grüne?“ → auf der Beziehungsseite als Kritik gehört). Empfangsergebnis hängt von Empfangsgewohnheiten, Selbstkonzept und Bild vom Sender ab.</p>
+  </div>
+</section>
+
+<section class="topic" id="ct-gruppe">
+  <h2><span class="num">▸</span> Case-Train: Gruppe &amp; Kommunikation</h2>
+
+  <div class="q" data-type="tf">
+    <div class="q-head"><span class="q-num">Frage 1</span><span class="q-type">Einfachauswahl</span></div>
+    <div class="q-body"><div class="scenario">Mehrere Menschen stehen morgens am selben Bahngleis und warten auf denselben Zug.</div>
+      Handelt es sich dabei um eine soziale Gruppe?</div>
+    <div class="q-opts">
+      <div class="opt tf" data-correct="false"><span class="mark"></span><div>Ja<div class="why">Falsch – bloße räumliche Nähe macht noch keine Gruppe.</div></div></div>
+      <div class="opt tf" data-correct="true"><span class="mark"></span><div>Nein<div class="why">Richtig – es fehlen die Gruppenmerkmale (Interaktion, gemeinsames Ziel, Rollen/Normen, Zugehörigkeitsgefühl). Es ist ein Aggregat, keine Gruppe.</div></div></div>
+    </div>
+    <div class="q-actions"><button class="reveal">Lösung aufdecken</button></div>
+    <div class="solution"><span class="sol-lbl">Lösung</span><span class="ans">Nein</span> – siehe Frage 2.</div>
+  </div>
+
+  <div class="q" data-type="open">
+    <div class="q-head"><span class="q-num">Frage 2</span><span class="q-type">offen · Begründung</span></div>
+    <div class="q-body">Begründen Sie Ihre Antwort aus Frage 1 anhand der Merkmale einer sozialen Gruppe (Johnson &amp; Johnson).</div>
+    <textarea placeholder="Deine Antwort …"></textarea>
+    <div class="q-actions"><button class="reveal">Musterlösung aufdecken</button></div>
+    <div class="solution"><span class="sol-lbl">Musterlösung</span>
+      Die Wartenden erfüllen die Gruppenkriterien nicht:
+      <ul>
+        <li>keine (nennenswerte) <span class="ans">Interaktion</span> untereinander,</li>
+        <li>kein <span class="ans">Zugehörigkeitsgefühl</span> / gemeinsame Identität,</li>
+        <li>keine gemeinsamen <span class="ans">Rollen und Normen</span>,</li>
+        <li>kein gemeinsames <span class="ans">Ziel</span> / keine wechselseitige Abhängigkeit (Interdependenz).</li>
+      </ul>
+      Sie teilen nur denselben Ort – also ein Aggregat, keine soziale Gruppe.</div>
+  </div>
+
+  <div class="q" data-type="fill">
+    <div class="q-head"><span class="q-num">Frage 3</span><span class="q-type">Zuordnung · Tuckman</span></div>
+    <div class="q-body">Ordnen Sie die Beschreibungen den Phasen der Gruppenentwicklung (Tuckman) zu.
+      <div class="scenario"><ul>
+        <li><strong>a)</strong> Rollen und Normen festigen sich, die Gruppe rauft sich zusammen.</li>
+        <li><strong>b)</strong> Die Gruppe löst sich nach Zielerreichung auf.</li>
+        <li><strong>c)</strong> Orientierung, Kennenlernen, Unsicherheit – die Gruppe bildet sich.</li>
+        <li><strong>d)</strong> Die Gruppe arbeitet effektiv und leistungsorientiert zusammen.</li>
+        <li><strong>e)</strong> Konflikte um Rollen, Macht und Status; Reibung.</li>
+      </ul></div></div>
+    <div class="fill">
+      <div class="row"><span class="lab">a)</span><input type="text" placeholder="Phase"></div>
+      <div class="row"><span class="lab">b)</span><input type="text" placeholder="Phase"></div>
+      <div class="row"><span class="lab">c)</span><input type="text" placeholder="Phase"></div>
+      <div class="row"><span class="lab">d)</span><input type="text" placeholder="Phase"></div>
+      <div class="row"><span class="lab">e)</span><input type="text" placeholder="Phase"></div>
+    </div>
+    <div class="q-actions"><button class="reveal">Lösung aufdecken</button></div>
+    <div class="solution"><span class="sol-lbl">Lösung</span>
+      a) <span class="ans">Norming</span> · b) <span class="ans">Adjourning</span> · c) <span class="ans">Forming</span> · d) <span class="ans">Performing</span> · e) <span class="ans">Storming</span>.<br>
+      Reihenfolge: Forming → Storming → Norming → Performing → Adjourning.</div>
+  </div>
+
+  <div class="q" data-type="multi">
+    <div class="q-head"><span class="q-num">Frage 4</span><span class="q-type">Mehrfachauswahl · Gruppeneffekte</span></div>
+    <div class="q-body">Welche Aussagen zu Gruppeneffekten treffen zu?</div>
+    <div class="q-opts">
+      <div class="opt" data-correct="true"><span class="mark"></span><div>Ob soziale Hemmung auftritt, hängt von der Bewertungsunsicherheit ab.<div class="why">Richtig – Bewertungsangst/-unsicherheit ist eine zentrale Bedingung sozialer Hemmung.</div></div></div>
+      <div class="opt" data-correct="false"><span class="mark"></span><div>Homogene Gruppen sind heterogenen stets überlegen.<div class="why">Falsch – „stets“ ist zu absolut; je nach Aufgabe können heterogene Gruppen (mehr Perspektiven) besser sein.</div></div></div>
+      <div class="opt" data-correct="false"><span class="mark"></span><div>Soziale Erleichterung tritt vor allem bei ungelernten/schwierigen Aufgaben auf.<div class="why">Falsch – Erleichterung (Leistungssteigerung durch Anwesenheit) tritt bei <strong>einfachen/gut gelernten</strong> Aufgaben auf; bei schwierigen/ungelernten kommt es zu <em>Hemmung</em>.</div></div></div>
+      <div class="opt" data-correct="true"><span class="mark"></span><div>In Wettbewerbssituationen ist Social Loafing unwahrscheinlich.<div class="why">Richtig – wenn die eigene Leistung zählt/bewertet wird (Wettbewerb), sinkt das „Trittbrettfahren“.</div></div></div>
+    </div>
+    <div class="q-actions"><button class="reveal">Lösung aufdecken</button></div>
+    <div class="solution"><span class="sol-lbl">Lösung</span>Korrekt: <span class="ans">Aussage 1 und 4</span>.</div>
+  </div>
+
+  <div class="q" data-type="open">
+    <div class="q-head"><span class="q-num">Frage 5</span><span class="q-type">offen · Soziale Erleichterung</span></div>
+    <div class="q-body">Erklären Sie das Phänomen der <strong>sozialen Erleichterung</strong> (social facilitation).</div>
+    <textarea placeholder="Deine Antwort …"></textarea>
+    <div class="q-actions"><button class="reveal">Musterlösung aufdecken</button></div>
+    <div class="solution"><span class="sol-lbl">Musterlösung</span>
+      Soziale Erleichterung = <span class="ans">Leistungssteigerung durch die bloße Anwesenheit anderer</span> (Zuschauer oder Mithandelnde). Die Anwesenheit erhöht die Erregung, was die <em>dominante</em> Reaktion begünstigt → bei <strong>einfachen/gut gelernten</strong> Aufgaben bessere Leistung, bei schwierigen/neuen Aufgaben dagegen <em>Hemmung</em> (Triplett 1898; Allport; Zajonc 1965).</div>
+  </div>
+
+  <div class="q" data-type="multi">
+    <div class="q-head"><span class="q-num">Frage 6</span><span class="q-type">Mehrfachauswahl · Ringelmann</span></div>
+    <div class="q-body">Welche Aussagen zum Ringelmann-Effekt treffen zu?</div>
+    <div class="q-opts">
+      <div class="opt" data-correct="true"><span class="mark"></span><div>Die Gruppenleistung ist geringer als die Summe der Einzelleistungen.<div class="why">Richtig – Kern des Ringelmann-Effekts (Tauziehen).</div></div></div>
+      <div class="opt" data-correct="true"><span class="mark"></span><div>Ein Grund dafür sind Koordinationsverluste.<div class="why">Richtig – mangelnde Abstimmung (z. B. nicht gleichzeitig ziehen) reduziert die Gesamtleistung.</div></div></div>
+      <div class="opt" data-correct="false"><span class="mark"></span><div>Motivationsverluste spielen dabei keine Rolle.<div class="why">Falsch – neben Koordinations- treten auch <strong>Motivationsverluste</strong> auf.</div></div></div>
+      <div class="opt" data-correct="false"><span class="mark"></span><div>Ringelmann-Effekt und Social Loafing sind dasselbe.<div class="why">Falsch – Ringelmann umfasst <em>Koordinations- und Motivationsverluste</em>; Social Loafing bezeichnet speziell den <em>Motivationsverlust</em> (Trittbrettfahren).</div></div></div>
+    </div>
+    <div class="q-actions"><button class="reveal">Lösung aufdecken</button></div>
+    <div class="solution"><span class="sol-lbl">Lösung</span>Korrekt: <span class="ans">Aussage 1 und 2</span>.</div>
+  </div>
+
+  <div class="q" data-type="multi">
+    <div class="q-head"><span class="q-num">Frage 7</span><span class="q-type">Mehrfachauswahl · Social Loafing</span></div>
+    <div class="q-body">Welche Aussagen zum Social Loafing treffen zu?</div>
+    <div class="q-opts">
+      <div class="opt" data-correct="true"><span class="mark"></span><div>Es entsteht u. a. durch Verantwortungsdiffusion bei unklarer Aufgabenverteilung.<div class="why">Richtig – wenn der eigene Beitrag „untergeht“, sinkt die Anstrengung.</div></div></div>
+      <div class="opt" data-correct="true"><span class="mark"></span><div>Wenn die individuelle Leistung differenzierbar/identifizierbar ist, fällt Social Loafing geringer aus.<div class="why">Richtig – Identifizierbarkeit der Einzelleistung reduziert Trittbrettfahren.</div></div></div>
+      <div class="opt" data-correct="false"><span class="mark"></span><div>Menschen arbeiten in Gruppen mehr, um die Schwächeren auszugleichen.<div class="why">Falsch – typischerweise sinkt (nicht steigt) die individuelle Anstrengung.</div></div></div>
+      <div class="opt" data-correct="false"><span class="mark"></span><div>Social Loafing ist unabhängig von der Zielmotivation der Gruppe.<div class="why">Falsch – hohe Aufgaben-/Zielmotivation (z. B. wichtiges, attraktives Ziel) verringert Social Loafing.</div></div></div>
+    </div>
+    <div class="q-actions"><button class="reveal">Lösung aufdecken</button></div>
+    <div class="solution"><span class="sol-lbl">Lösung</span>Korrekt: <span class="ans">Aussage 1 und 2</span>.</div>
+  </div>
+
+  <div class="q" data-type="fill">
+    <div class="q-head"><span class="q-num">Frage 8</span><span class="q-type">Zuordnung · Aufgabentypen</span></div>
+    <div class="q-body">Ordnen Sie den Beispielen den Aufgabentyp (nach Steiner) zu.
+      <div class="scenario"><ul>
+        <li><strong>1.</strong> Eine Gruppe soll die Höhe des Eiffelturms schätzen; gemittelt wird über alle Schätzungen.</li>
+        <li><strong>2.</strong> Die Gruppe muss gemeinsam ein kniffliges Rätsel / eine Scharade lösen – einer, der die Lösung kennt, genügt.</li>
+        <li><strong>3.</strong> Die Gruppe muss gemeinsam zügig zum Triumphbogen laufen – alle müssen ankommen.</li>
+      </ul></div></div>
+    <div class="fill">
+      <div class="row"><span class="lab">1.</span><input type="text" placeholder="Aufgabentyp"></div>
+      <div class="row"><span class="lab">2.</span><input type="text" placeholder="Aufgabentyp"></div>
+      <div class="row"><span class="lab">3.</span><input type="text" placeholder="Aufgabentyp"></div>
+    </div>
+    <div class="q-actions"><button class="reveal">Lösung aufdecken</button></div>
+    <div class="solution"><span class="sol-lbl">Lösung</span>
+      1. <span class="ans">kompensatorisch</span> (Mittelung der Einzelbeiträge) ·
+      2. <span class="ans">disjunktiv</span> (die/der Beste bzw. eine richtige Lösung genügt) ·
+      3. <span class="ans">konjunktiv</span> (das schwächste Glied bestimmt das Ergebnis – alle müssen es schaffen).</div>
+  </div>
+
+  <div class="q" data-type="open">
+    <div class="q-head"><span class="q-num">Frage 9</span><span class="q-type">offen · Systemtheorie</span></div>
+    <div class="q-body">Was bedeutet die <strong>systemtheoretische Sicht</strong> auf Kommunikation (Watzlawick) für die Analyse von Gruppenverhalten?</div>
+    <textarea placeholder="Deine Antwort …"></textarea>
+    <div class="q-actions"><button class="reveal">Musterlösung aufdecken</button></div>
+    <div class="solution"><span class="sol-lbl">Musterlösung</span>
+      Verhalten wird nicht als isolierte Eigenschaft einer Einzelperson betrachtet, sondern als <span class="ans">Reaktion im Kontext</span> des Systems: Jede Äußerung ist zugleich Reiz und Reaktion, Verhalten ist <strong>zirkulär</strong> (nicht linear ursache–wirkung) und nur aus den <span class="ans">Wechselwirkungen und dem Kontext</span> der Gruppenmitglieder verständlich – „man kann nicht nicht kommunizieren“.</div>
+  </div>
+
+  <div class="q" data-type="open">
+    <div class="q-head"><span class="q-num">Frage 10</span><span class="q-type">offen · 4-Seiten-Modell</span></div>
+    <div class="q-body"><div class="scenario">Nach einer Pokerrunde, die er hoch verloren hat, fragt ein gereizter Spieler seine Mitspieler: „Habt ihr etwa betrogen?!“</div>
+      Analysieren Sie diese Aussage nach den vier Seiten einer Nachricht (Schulz von Thun).</div>
+    <textarea placeholder="Deine Antwort …"></textarea>
+    <div class="q-actions"><button class="reveal">Musterlösung aufdecken</button></div>
+    <div class="solution"><span class="sol-lbl">Musterlösung</span>
+      <ul>
+        <li><span class="ans">Sachinhalt:</span> „Ich habe (viel) verloren / bin pleite.“</li>
+        <li><span class="ans">Selbstkundgabe:</span> „Ich bin frustriert und gereizt.“</li>
+        <li><span class="ans">Beziehung:</span> „Ich traue euch einen Betrug zu / misstraue euch.“</li>
+        <li><span class="ans">Appell:</span> „Gebt zu, ob ihr betrogen habt / rechtfertigt euch!“</li>
+      </ul></div>
+  </div>
+</section>
+
+<section class="topic" id="t10">
+  <h2><span class="num">11</span> ABO I – Anforderung, Personalauswahl, Leistungsunterstützung</h2>
+  <p class="lead">Selektion (Anforderungsanalyse, Auswahlverfahren), Design, Leistungsunterstützung.</p>
+
+  <div class="card">
+    <h3>Die ABO-Trias &amp; drei Hebel</h3>
+    <ul>
+      <li><strong>Arbeitspsychologie:</strong> Analyse/Gestaltung von Arbeitstätigkeiten nach Humankriterien.</li>
+      <li><strong>Betriebspsychologie:</strong> ökonomischer Effekt.</li>
+      <li><strong>Organisationspsychologie:</strong> Erleben/Verhalten/Einstellungen in Organisationen.</li>
+    </ul>
+    <p>Leistung/Sicherheit über drei Hebel: <span class="term">1) Design · 2) Selektion (vor Einstellung, Leistungsvorhersage) · 3) Training (nach Einstellung, Leistungsverbesserung)</span>. Leistungsunterstützung = „Training während der Aufgabenausführung“.</p>
+  </div>
+
+  <div class="card">
+    <h3>Anforderungsanalyse</h3>
+    <p>Ziel: Passung von Personenmerkmalen mit Stelle/Tätigkeit/Beruf/Laufbahn.</p>
+    <h4>3 Gründe</h4>
+    <ul><li>Arbeitsplatz- &amp; Personenmerkmale <strong>explizit</strong> machen</li><li>Objektivität, Reliabilität, Validität prüfen/verbessern</li><li>ethische/juristische Legitimation, Nachvollziehbarkeit, Akzeptanz erhöhen</li></ul>
+    <h4>3 Verfahren der Anforderungsbestimmung</h4>
+    <div class="tbl"><table>
+      <thead><tr><th>Verfahren</th><th>Idee</th><th>Beispiele</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Tätigkeitserfahrungsgeleitet</strong></td><td>Analytiker mit Fachexpertise, keine systematische Analyse</td><td>NEO Job Profiler (Big 5 × 6 Facetten = 30), Methode der kritischen Ereignisse</td></tr>
+        <tr><td><strong>Arbeitsplatzanalytisch-empirisch</strong></td><td>systematische Arbeitsanalyse / persönliche Attribute</td><td>VERA (Regulationserfordernisse), FAA (Fragebogen zur Arbeitsanalyse, 221 Fragen)</td></tr>
+        <tr><td><strong>Personenbezogen-empirisch</strong></td><td>Korrelation von Merkmalen der Arbeitnehmer mit Leistungskriterien</td><td>—</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="card">
+    <h3>Auswahlverfahren – 3 Gruppen</h3>
+    <div class="tbl"><table>
+      <thead><tr><th>Gruppe</th><th>Idee</th><th>Beispiel</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Konstruktorientiert</strong></td><td>Merkmale sagen künftige Leistung voraus</td><td>Persönlichkeitstests, IQ-Tests</td></tr>
+        <tr><td><strong>Simulationsorientiert</strong></td><td>Simulationsleistung sagt künftige Leistung voraus</td><td>Assessment-Center, Arbeitsproben</td></tr>
+        <tr><td><strong>Biographieorientiert</strong></td><td>Vergangenes sagt Zukünftiges voraus</td><td>Lebenslauf, Arbeitszeugnis</td></tr>
+      </tbody>
+    </table></div>
+    <div class="box flag"><span class="lbl">Prüfungsfrage möglich (Probefrage 3!)</span>Tabelle vervollständigen: Name + Beschreibung + Beispiel der drei Gruppen. Beschreibungen der Probefrage: „Vergangene Leistung sagt Zukünftiges voraus“ = <strong>biographieorientiert</strong> (Arbeitszeugnis); „Bestimmte Merkmale sagen Leistung voraus“ = <strong>konstruktorientiert</strong> (IQ-Test); „Im Verfahren erbrachte Leistung“ = <strong>simulationsorientiert</strong> (Assessment-Center).</div>
+    <p><strong>Beste Vorhersage</strong> (Schmidt &amp; Hunter 1998): Intelligenz sagt Lernerfolg on the job und in Trainings voraus, besonders bei Spezialisten/anspruchsvollen Tätigkeiten. Besonders effektiv kombiniert mit Arbeitsprobe (+27 %) oder strukturiertem Interview (+24 %).</p>
+  </div>
+
+  <div class="card">
+    <h3>Leistungsunterstützung</h3>
+    <p>Prinzip: <strong>learning-while-applying</strong> statt learn-and-apply.</p>
+    <ul>
+      <li><strong>Arbeitshilfen:</strong> Aufgabenlisten, Anleitungen, Checklisten, Augmented Reality, Decision-Support-Tools.</li>
+      <li><strong>Elektronische Systeme:</strong> Hilfesysteme, Expertensysteme; Beispiel Cognitive Aids in der Medizin.</li>
+    </ul>
+    <div class="box warn"><span class="lbl">Gefahren von Checklisten</span>werden nicht genutzt; Punkt wird als „ok gesehen“, obwohl nicht erledigt; Ablenkung/Unterbrechung → Punkt vergessen; zu lang/zu viele Listen.</div>
+  </div>
+</section>
+
+<section class="topic" id="ct-abo1">
+  <h2><span class="num">▸</span> Case-Train: ABO I – Anforderung &amp; Auswahl</h2>
+
+  <div class="q" data-type="order">
+    <div class="q-head"><span class="q-num">Frage 1</span><span class="q-type">Reihenfolge</span></div>
+    <div class="q-body">In welcher Reihenfolge sollen die Prozesse zur Verbesserung der Leistung und Arbeitsplatzsicherheit angewandt werden? Tragen Sie die Buchstaben in der richtigen Reihenfolge ein.
+      <div class="scenario"><ul>
+        <li><strong>A:</strong> Auswahl eines neuen Arbeitnehmers durch leistungsvorhersagende Tests (z. B. IQ)</li>
+        <li><strong>B:</strong> Gestaltung eines Tools, das Arbeitnehmer in ihrem Arbeitsfluss unterstützt</li>
+        <li><strong>C:</strong> Schulung der Arbeitnehmer zur Nutzung des Verwaltungsprogramms der Firma</li>
+      </ul></div></div>
+    <div class="fill">
+      <div class="row"><span class="lab">1.</span><input type="text" placeholder="A / B / C"></div>
+      <div class="row"><span class="lab">2.</span><input type="text" placeholder="A / B / C"></div>
+      <div class="row"><span class="lab">3.</span><input type="text" placeholder="A / B / C"></div>
+    </div>
+    <div class="q-actions"><button class="reveal">Lösung aufdecken</button></div>
+    <div class="solution"><span class="sol-lbl">Lösung</span>
+      <span class="ans">B – A – C</span>. Merksatz: <em>Verhältnisprävention vor Verhaltensprävention</em> – zuerst die Arbeit/das Werkzeug gestalten (B, Design), dann passende Personen auswählen (A, Selektion), erst danach schulen (C, Training).</div>
+  </div>
+
+  <div class="q" data-type="fill">
+    <div class="q-head"><span class="q-num">Frage 2</span><span class="q-type">Zuordnung · Anforderungsanalyse</span></div>
+    <div class="q-body">Ordnen Sie den Beschreibungen die Verfahren der Anforderungsanalyse zu.
+      <div class="scenario"><ul>
+        <li><strong>a)</strong> Die Analyse in 2 Teile untergliedert: systematische Arbeitsanalyse (Befragung, Beobachtung, Messung etc.) und Ermittlung persönlicher Attribute der Arbeitnehmer.</li>
+        <li><strong>b)</strong> Ein Analytiker mit hoher Fachexpertise ermittelt die Big Five mit insgesamt 30 Facetten und erstellt daraus ein Anforderungsprofil.</li>
+        <li><strong>c)</strong> Es werden Korrelationen zwischen Merkmalen der Arbeitnehmer und Leistungskriterien erfasst und daraus ein Anforderungsprofil erstellt.</li>
+      </ul></div></div>
+    <div class="fill">
+      <div class="row"><span class="lab">a)</span><input type="text" placeholder="…"><span class="suffix">Methode</span></div>
+      <div class="row"><span class="lab">b)</span><input type="text" placeholder="…"><span class="suffix">Methode</span></div>
+      <div class="row"><span class="lab">c)</span><input type="text" placeholder="…"><span class="suffix">Methode</span></div>
+    </div>
+    <div class="q-actions"><button class="reveal">Lösung aufdecken</button></div>
+    <div class="solution"><span class="sol-lbl">Lösung</span>
+      a) <span class="ans">arbeitsplatzanalytisch-empirische</span> Methode (Arbeitsanalyse + Attribute) ·
+      b) <span class="ans">personenbezogen-erfahrungsgeleitete</span> Methode (Experte leitet aus Big Five / 30 Facetten ab – z. B. NEO Job Profiler) ·
+      c) <span class="ans">personenbezogen-empirische</span> Methode (Korrelation Merkmal–Leistungskriterium).</div>
+  </div>
+
+  <div class="q" data-type="fill">
+    <div class="q-head"><span class="q-num">Frage 3</span><span class="q-type">Zuordnung · Auswahlverfahren</span></div>
+    <div class="q-body">Welcher Kategorie gehören die Auswahlverfahren an? Jeweils „…-orientierte Verfahren“.
+      <div class="scenario"><ul>
+        <li><strong>a)</strong> Assessment-Center</li>
+        <li><strong>b)</strong> Lebenslauf</li>
+        <li><strong>c)</strong> IQ-Test</li>
+        <li><strong>d)</strong> Persönlichkeitstest</li>
+      </ul></div></div>
+    <div class="fill">
+      <div class="row"><span class="lab">a)</span><input type="text" placeholder="…"><span class="suffix">-orientiert</span></div>
+      <div class="row"><span class="lab">b)</span><input type="text" placeholder="…"><span class="suffix">-orientiert</span></div>
+      <div class="row"><span class="lab">c)</span><input type="text" placeholder="…"><span class="suffix">-orientiert</span></div>
+      <div class="row"><span class="lab">d)</span><input type="text" placeholder="…"><span class="suffix">-orientiert</span></div>
+    </div>
+    <div class="q-actions"><button class="reveal">Lösung aufdecken</button></div>
+    <div class="solution"><span class="sol-lbl">Lösung</span>
+      a) Assessment-Center → <span class="ans">simulations</span>orientiert (im Verfahren erbrachte Leistung sagt zukünftige voraus) ·
+      b) Lebenslauf → <span class="ans">biographie</span>orientiert (vergangene Leistung) ·
+      c) IQ-Test → <span class="ans">konstrukt</span>orientiert (Merkmal der Person) ·
+      d) Persönlichkeitstest → <span class="ans">konstrukt</span>orientiert.</div>
+  </div>
+
+  <div class="q" data-type="multi">
+    <div class="q-head"><span class="q-num">Frage 4</span><span class="q-type">Mehrfachauswahl · Leistungsunterstützung</span></div>
+    <div class="q-body">Welche Aussagen zur Leistungsunterstützung sind richtig?</div>
+    <div class="q-opts">
+      <div class="opt" data-correct="true"><span class="mark"></span><div>Nutzungsanleitungen sind auf dem Kontinuum von Nähe zur Aufgabe weiter rechts (= näher an der Aufgabe) anzusiedeln als Trainings im Klassenzimmer (weiter weg).<div class="why">Richtig. Leistungsunterstützung (Anleitung direkt am Arbeitsplatz) liegt auf dem Kontinuum näher an der Aufgabe als ein räumlich/zeitlich entferntes Klassenzimmertraining.</div></div></div>
+      <div class="opt" data-correct="false"><span class="mark"></span><div>Augmented Reality eignet sich nicht zum Einsatz als Arbeitshilfe.<div class="why">Falsch. AR ist gerade ein modernes Beispiel für arbeitsnahe Leistungsunterstützung.</div></div></div>
+      <div class="opt" data-correct="false"><span class="mark"></span><div>Eine Gefahr von Listen als Leistungsunterstützung ist, dass es häufig nur zu wenige und zu kurze Listen gibt.<div class="why">Falsch – umgekehrt: die Gefahr sind <strong>zu lange / zu viele</strong> Listen (kognitive Überlastung, werden nicht mehr genutzt).</div></div></div>
+      <div class="opt" data-correct="false"><span class="mark"></span><div>Leistungsunterstützungen haben in zeitsensitiven Situationen wie Reanimation keinen Mehrwert.<div class="why">Falsch. Gerade dort helfen <em>Cognitive Aids</em> (Notfall-Checklisten) nachweislich – klassisches Positivbeispiel.</div></div></div>
+    </div>
+    <div class="q-actions"><button class="reveal">Lösung aufdecken</button></div>
+    <div class="solution"><span class="sol-lbl">Lösung</span>Korrekt: nur <span class="ans">Aussage 1</span>.</div>
+  </div>
+</section>
+
+<section class="topic" id="t11">
+  <h2><span class="num">12</span> ABO II – Training &amp; Evaluation</h2>
+  <p class="lead">Trainingsdefinition, Lerntheorien, Trainingsformen, Evaluation (Kirkpatrick).</p>
+
+  <div class="card">
+    <div class="box def"><span class="lbl">Definition (Goldstein 1997)</span>Training = die <strong>systematische Aneignung</strong> von Wissen, Fähigkeiten oder Einstellungen, die zu besseren Leistungen bei einer beruflichen Tätigkeit führt.</div>
+    <h4>Schritte eines Trainingsprogramms</h4>
+    <ol class="list">
+      <li><strong>Front-End-Analyse:</strong> organisationsbezogen (wo?), tätigkeitsbezogen (was?), personenbezogen (wer?)</li>
+      <li>Gestaltung &amp; Entwicklung</li>
+      <li>Evaluation</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Lerntheoretische Grundlagen</h3>
+    <ul>
+      <li><strong>Lernen als Wissenserwerb:</strong> Schemata (Erweiterung, Feinabstimmung, Umstrukturierung); prozedurales Lernen (deklaratives → prozedurales Wissen → Automatismen; Novize → Experte).</li>
+      <li><strong>Erwerb von Handlungskompetenzen:</strong> aktive, kognitiv-reflektierende Auseinandersetzung; angeleitetes → selbständiges Handeln.</li>
+      <li><strong>Lernen als konstruktiver Prozess:</strong> jeder lernt selbst; Lehren = Beratung/Anregung; situierte, authentische, kooperative Lernumgebung.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Trainingsformen &amp; -methoden</h3>
+    <ol class="list">
+      <li><strong>Sensomotorische Trainings</strong> (observativ, mental, verbal, aktiv)</li>
+      <li><strong>Kognitive Trainings</strong> (heuristische Regeln, Selbstreflexion – Planungs-/Entscheidungs-/Problemlösefähigkeit)</li>
+      <li><strong>Behavior Modeling Training</strong> (soziale Lerntheorie Bandura 1977; Filme; pos. &amp; neg. Modelle, klare Transferziele)</li>
+      <li><strong>Trainingssimulatoren</strong> (hard- &amp; soft-skills)</li>
+      <li><strong>Computer-/netzgestützte Lehr-Lern-Formen</strong> (E-Learning, VR)</li>
+      <li><strong>Formen arbeitsnahen Lernens</strong> (Leistungsunterstützung)</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Evaluation – Kirkpatrick (1954/1994)</h3>
+    <div class="tbl"><table>
+      <thead><tr><th>Ebene</th><th>Frage</th><th>Methode</th></tr></thead>
+      <tbody>
+        <tr><td>1. Reaktionen</td><td>Wie reagieren die Teilnehmer? Zufrieden?</td><td>Fragebogen „Wie war's?“</td></tr>
+        <tr><td>2. Lernen</td><td>Wurden Kenntnisse/Fertigkeiten erweitert?</td><td>Test/Fragebogen</td></tr>
+        <tr><td>3. Verhalten</td><td>Hat sich das Verhalten am Arbeitsplatz geändert? (Transfer)</td><td>Beobachtung</td></tr>
+        <tr><td>4. Ergebnis</td><td>Wurde das Organisationsziel erreicht?</td><td>Effektgröße</td></tr>
+        <tr><td>5. ROI</td><td>Return on Investment</td><td>Kosten-Nutzen</td></tr>
+      </tbody>
+    </table></div>
+    <p><strong>Einflüsse auf Trainingseffektivität:</strong> Selbstwirksamkeit, IQ, Trainingsmotivation, Unternehmensphilosophie.</p>
+    <p><strong>Effektivität (Metaanalyse):</strong> Training <span class="mono">d = .60</span> &gt; Leistungsbeurteilung <span class="mono">d = .35</span> &gt; Zielvereinbarung <span class="mono">d = .10</span>.</p>
+  </div>
+</section>
+
+<section class="topic" id="ct-abo2">
+  <h2><span class="num">▸</span> Case-Train: ABO II – Training &amp; Evaluation</h2>
+
+  <div class="q" data-type="fill">
+    <div class="q-head"><span class="q-num">Frage 5</span><span class="q-type">Aufzählung</span></div>
+    <div class="q-body">Welche 3 Schritte beinhaltet ein Trainingsprogramm?</div>
+    <div class="fill">
+      <div class="row"><span class="lab">1</span><input type="text" placeholder="…"></div>
+      <div class="row"><span class="lab">2</span><input type="text" placeholder="…"></div>
+      <div class="row"><span class="lab">3</span><input type="text" placeholder="…"></div>
+    </div>
+    <div class="q-actions"><button class="reveal">Lösung aufdecken</button></div>
+    <div class="solution"><span class="sol-lbl">Lösung</span>
+      1. <span class="ans">Front-End-Analyse</span> (organisations-, tätigkeits-, personenbezogen) ·
+      2. <span class="ans">Gestaltung &amp; Entwicklung</span> ·
+      3. <span class="ans">Evaluation</span>.</div>
+  </div>
+
+  <div class="q" data-type="fill">
+    <div class="q-head"><span class="q-num">Frage 6</span><span class="q-type">Zuordnung · Lerntheorien</span></div>
+    <div class="q-body">Ordnen Sie den Beschreibungen die lerntheoretischen Grundlagen für ein Training zu.
+      <div class="scenario"><ul>
+        <li><strong>1.</strong> Der Lernprozess findet durch aktive, kognitiv-reflektierende Auseinandersetzung mit der Aufgabe statt.</li>
+        <li><strong>2.</strong> Wissenszusammenhänge entstehen durch Erfahrungen.</li>
+        <li><strong>3.</strong> Lernen kann lediglich unterstützt werden, ist aber ein individueller Prozess.</li>
+      </ul></div></div>
+    <div class="fill">
+      <div class="row"><span class="lab">1.</span><input type="text" placeholder="…"></div>
+      <div class="row"><span class="lab">2.</span><input type="text" placeholder="…"></div>
+      <div class="row"><span class="lab">3.</span><input type="text" placeholder="…"></div>
+    </div>
+    <div class="q-actions"><button class="reveal">Lösung aufdecken</button></div>
+    <div class="solution"><span class="sol-lbl">Lösung</span>
+      1. → <span class="ans">Erwerb von Handlungskompetenzen</span> (aktive, kognitiv-reflektierende Auseinandersetzung) ·
+      2. → <span class="ans">Lernen als Wissenserwerb</span> (Schemata aus Erfahrungen) ·
+      3. → <span class="ans">Lernen als konstruktiver Prozess</span> (jeder lernt selbst; Lehren = Unterstützung).</div>
+  </div>
+
+  <div class="q" data-type="multi">
+    <div class="q-head"><span class="q-num">Frage 7</span><span class="q-type">Mehrfachauswahl · Trainingsformen</span></div>
+    <div class="q-body">Welche Aussagen zu Trainingsformen und -methoden sind richtig?</div>
+    <div class="q-opts">
+      <div class="opt" data-correct="false"><span class="mark"></span><div>Kognitive Trainings bauen auf der Theorie von Bandura (1977) zum sozialen Lernen auf.<div class="why">Falsch. Auf Banduras sozialer Lerntheorie baut das <strong>Behavior Modeling Training</strong> auf. Kognitive Trainings nutzen heuristische Regeln und Selbstreflexionstechniken.</div></div></div>
+      <div class="opt" data-correct="true"><span class="mark"></span><div>Das Behavior Modeling Training hat die größte Transferleistung, wenn sowohl positive als auch negative Verhaltensmodelle präsentiert werden.<div class="why">Richtig – Transfer am größten bei pos. &amp; neg. Modellen, eigenen Anwendungsszenarien und klaren Transferzielen.</div></div></div>
+      <div class="opt" data-correct="true"><span class="mark"></span><div>In sensomotorischen Trainings werden verschiedene Trainingsarten verknüpft: z. B. Beobachten, Durchsprechen und selbst Üben sensomotorischer Fertigkeiten (etwa für eine Operation).<div class="why">Richtig – sensomotorische Trainings kombinieren observatives, mentales, verbales und aktives Training.</div></div></div>
+      <div class="opt" data-correct="false"><span class="mark"></span><div>Heuristische Regeln finden zentral in Trainingssimulatoren ihre Anwendung.<div class="why">Falsch. Heuristische Regeln gehören zu den <strong>kognitiven Trainings</strong>, nicht zu den Trainingssimulatoren.</div></div></div>
+    </div>
+    <div class="q-actions"><button class="reveal">Lösung aufdecken</button></div>
+    <div class="solution"><span class="sol-lbl">Lösung</span>Korrekt: <span class="ans">Aussage 2 und 3</span>.</div>
+  </div>
+
+  <div class="q" data-type="fill">
+    <div class="q-head"><span class="q-num">Frage 8</span><span class="q-type">Aufzählung · Kirkpatrick</span></div>
+    <div class="q-body">Welche 4 Phasen beinhaltet die Evaluation eines Trainings nach Kirkpatrick (1994)?</div>
+    <div class="fill">
+      <div class="row"><span class="lab">1</span><input type="text" placeholder="…"></div>
+      <div class="row"><span class="lab">2</span><input type="text" placeholder="…"></div>
+      <div class="row"><span class="lab">3</span><input type="text" placeholder="…"></div>
+      <div class="row"><span class="lab">4</span><input type="text" placeholder="…"></div>
+    </div>
+    <div class="q-actions"><button class="reveal">Lösung aufdecken</button></div>
+    <div class="solution"><span class="sol-lbl">Lösung</span>
+      1. <span class="ans">Reaktionen</span> (Zufriedenheit) · 2. <span class="ans">Lernen</span> (Kenntnisse/Fertigkeiten) · 3. <span class="ans">Verhalten</span> (Transfer am Arbeitsplatz) · 4. <span class="ans">Ergebnis</span> (Organisationsziel).<br>
+      <em>Hinweis: ROI ist auf der Folie eine 5. (spätere) Ebene – die Frage nach Kirkpatrick 1994 verlangt aber die 4 Phasen.</em></div>
+  </div>
+</section>
+
+<section class="topic" id="probe">
+  <h2><span class="num">✎</span> Probefragen (aus Folie 12) &amp; Format-Hinweise</h2>
+  <p class="lead">Diese vier Fragen stehen direkt in den Folien und zeigen die typischen Aufgabentypen und die erwartete Antworttiefe.</p>
+  <div class="card">
+    <div class="box flag"><span class="lbl">Frage 1 · offen (2 P)</span>Trieb &amp; Gewohnheit in Hulls Triebtheorie? → <strong>Trieb</strong> = nur Intensität; <strong>Gewohnheit</strong> = Richtung / welches Verhalten gezeigt wird.</div>
+    <div class="box flag"><span class="lbl">Frage 2 · wahr/falsch (2 P)</span>Altern &amp; Leistung: Retina/weniger Licht (w) · hohe Frequenzen schlechter (w) · „alle kognitiven Leistungen nehmen ab“ (<strong>f</strong>) · Reliabilität der AV immer ein Problem.</div>
+    <div class="box flag"><span class="lbl">Frage 3 · Tabelle ausfüllen (1,5 P)</span>3 Gruppen der Personalauswahl + je 1 Beispiel: konstruktorientiert (IQ-Test) · simulationsorientiert (Assessment-Center) · biographieorientiert (Arbeitszeugnis).</div>
+    <div class="box flag"><span class="lbl">Frage 4 · wahr/falsch (3 P)</span>Dissonanztheorie (Seminar A vs. B): gewählte Option wird aufgewertet; ähnlich attraktive Optionen → stärkere Dissonanz; Addition konsonanter Elemente reduziert Dissonanz; bei Zulosung keine Nachentscheidungsdissonanz.</div>
+    <p style="margin-top:14px"><strong>Format der Klausur:</strong> offene Fragen, wahr/falsch-Aussagen und Ausfüll-/Tabellenaufgaben, jeweils mit Punktangabe. Es lohnt sich, Definitionen wörtlich zu können und bei Modellen die <em>Abgrenzungen</em> (z. B. Trieb vs. Gewohnheit, fluide vs. kristallin, zentral vs. peripher, konjunktiv vs. disjunktiv) sicher zu beherrschen.</p>
+  </div>
+</section>
+</main>
+</div>
+<footer>
+  <p><strong>Quelle:</strong> ausschließlich die SGP-Vorlesungsfolien 02–12 (Grundgeiger). Übungspräsentationen wurden nicht berücksichtigt. <strong>Version 2</strong> – die Case-Train-Fragen aller Themen sind jetzt als interaktive Selbsttest-Karten (ankreuzen/eintippen → aufdecken, jede Option einzeln begründet) direkt hinter dem jeweiligen Kapitel eingebaut.</p>
+  <p style="margin-top:6px;color:#8a8674"><strong>Rekonstruktions-Hinweis:</strong> ABO I &amp; ABO II sind wortwörtlich aus den Screenshots übernommen. Bei <em>Soziale Einstellungen</em> sind die Ankreuzfragen F5 &amp; F6 aus der Theorie rekonstruiert (Original-Screenshot fehlte); die Szenarien Klaus/Notebook, Dieter&amp;Sophia und Klaus/Uni sind sinngemäß nachgebaut. Bei einzelnen Grenzfällen (Festinger-Aussagen im Case-Train Sozialer Einfluss, „kontinuierliche Aufmerksamkeit" bei Altern, Maslow-Reihenfolge) steht ein Prüf-Hinweis in der Lösung – bitte gegen die offiziellen Musterlösungen abgleichen.</p>
+  <p style="margin-top:6px;color:#8a8674">Zwei Folien sind reine Grafiken (5-Komponenten-Modell der Emotion; „Vergleich der Ansätze“ Teil 1/2): hier ist der Text sinngemäß rekonstruiert – bitte an den Folienbildern gegenprüfen.</p>
+</footer>
+
+<script>
+(function(){
+  // toggle option selection (before reveal)
+  document.addEventListener('click', function(e){
+    var opt = e.target.closest('.opt');
+    if(opt){
+      var q = opt.closest('.q');
+      if(q && !q.classList.contains('revealed')){
+        opt.classList.toggle('selected');
+      }
+      return;
+    }
+    var btn = e.target.closest('.reveal');
+    if(btn){
+      var q = btn.closest('.q');
+      var revealed = q.classList.toggle('revealed');
+      btn.textContent = revealed
+        ? (q.dataset.type === 'open' ? 'Musterlösung verbergen' : 'Lösung verbergen')
+        : (q.dataset.type === 'open' ? 'Musterlösung aufdecken' : 'Lösung aufdecken');
+      if(revealed){
+        q.querySelectorAll('.opt').forEach(function(o){
+          var correct = o.dataset.correct === 'true';
+          o.classList.add(correct ? 'correct' : 'wrong');
+          if(o.classList.contains('selected') && !correct) o.classList.add('mispick');
+        });
+      } else {
+        q.querySelectorAll('.opt').forEach(function(o){
+          o.classList.remove('correct','wrong','mispick');
+        });
+      }
+    }
+  });
+})();
+</script>
+</body>
+</html>
